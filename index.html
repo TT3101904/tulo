@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#060c18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Hệ Thống Chiến Thần</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060c18'/%3E%3Cpath d='M32 10L50 20v24L32 54 14 44V20z' fill='none' stroke='%2322d3ee' stroke-width='4'/%3E%3Cpath d='M32 20l10 18H22z' fill='%2322d3ee'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #050a14;
+      --bg-card: #0b1426;
+      --bg-card-2: #0f1b33;
+      --border: rgba(34, 211, 238, 0.24);
+      --border-strong: rgba(34, 211, 238, 0.65);
+      --cyan: #22d3ee;
+      --blue: #38bdf8;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --red: #f87171;
+      --text: #e6f2ff;
+      --muted: #84a0c6;
+      --radius: 16px;
+      --shadow: 0 0 22px rgba(34, 211, 238, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(14, 116, 144, 0.22), transparent 42%),
+        radial-gradient(circle at 90% 10%, rgba(30, 64, 175, 0.2), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px 14px 96px;
+    }
+
+    /* Header HUD */
+    .hud {
+      background: linear-gradient(160deg, rgba(13, 27, 52, 0.96), rgba(7, 15, 30, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      margin-bottom: 14px;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+
+    .brand-date {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .lv-badge {
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .rank-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--yellow);
+    }
+
+    .exp-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(34, 211, 238, 0.18);
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #06b6d4, #34d399);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .bar-fill.stat-str { background: linear-gradient(90deg, #f97316, #fbbf24); }
+    .bar-fill.stat-vit { background: linear-gradient(90deg, #10b981, #34d399); }
+    .bar-fill.stat-int { background: linear-gradient(90deg, #0ea5e9, #22d3ee); }
+    .bar-fill.stat-wis { background: linear-gradient(90deg, #8b5cf6, #c084fc); }
+    .bar-fill.stat-foc { background: linear-gradient(90deg, #eab308, #fde047); }
+
+    .hud-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(132, 160, 198, 0.2);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .pill-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* Section & Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    .schedule-banner {
+      background: linear-gradient(120deg, rgba(251, 191, 36, 0.12), rgba(34, 211, 238, 0.07));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .schedule-banner strong {
+      color: var(--yellow);
+    }
+
+    .penalty-box {
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .penalty-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
+
+    .penalty-desc {
+      font-size: 12px;
+      color: #fecaca;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    /* Quest items */
+    .quest-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card-2);
+      border: 1px solid rgba(132, 160, 198, 0.18);
+      border-radius: 13px;
+      padding: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+      user-select: none;
+    }
+
+    .quest-item:active {
+      transform: scale(0.985);
+    }
+
+    .quest-item.done {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .check-box {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 8px;
+      border: 2px solid var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: #052e16;
+      transition: all 0.2s ease;
+    }
+
+    .quest-item.done .check-box {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .quest-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .quest-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .quest-item.done .quest-name {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .quest-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .quest-exp {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--yellow);
+      white-space: nowrap;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    .quest-item.done .quest-exp {
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.12);
+    }
+
+    /* Body level grid */
+    .body-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .body-btn {
+      background: var(--bg-card-2);
+      border: 1px solid rgba(132, 160, 198, 0.22);
+      border-radius: 13px;
+      padding: 11px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .body-btn:active {
+      transform: scale(0.98);
+    }
+
+    .body-btn.active {
+      border-color: var(--green);
+      background: rgba(52, 211, 153, 0.12);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.16);
+    }
+
+    .body-btn-title {
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .body-btn-detail {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-block { width: 100%; }
+    .btn-green {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.6);
+      color: var(--green);
+    }
+    .btn-yellow {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.6);
+      color: var(--yellow);
+    }
+    .btn-red {
+      background: rgba(248, 113, 113, 0.15);
+      border-color: rgba(248, 113, 113, 0.55);
+      color: var(--red);
+    }
+    .btn-muted {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(132, 160, 198, 0.25);
+      color: var(--muted);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: #070e1d;
+      border: 1px solid rgba(132, 160, 198, 0.28);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.15);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .field-lbl {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    /* Calendar */
+    .month-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+
+    .cal-head {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(132, 160, 198, 0.1);
+      color: var(--muted);
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .cal-day.upcoming {
+      color: var(--blue);
+      border-color: rgba(56, 189, 248, 0.22);
+    }
+
+    .cal-day.done {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: rgba(52, 211, 153, 0.65);
+      color: var(--green);
+    }
+
+    .cal-day.miss {
+      background: rgba(248, 113, 113, 0.15);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: var(--red);
+    }
+
+    .cal-day.today {
+      border: 2px solid var(--yellow);
+      color: var(--yellow);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.25);
+    }
+
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 10px;
+      justify-content: center;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .milestone-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(132, 160, 198, 0.12);
+      font-size: 13px;
+    }
+
+    .milestone-item:last-child { border-bottom: none; }
+
+    .ms-date {
+      min-width: 78px;
+      font-weight: 800;
+      color: var(--yellow);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mistakes */
+    .mistake-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--bg-card-2);
+      border: 1px solid rgba(132, 160, 198, 0.18);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .mistake-item.fixed {
+      opacity: 0.55;
+    }
+
+    .subj-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+
+    /* Stats */
+    .stat-row {
+      margin-bottom: 10px;
+    }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(132, 160, 198, 0.12);
+    }
+
+    .history-row:last-child { border-bottom: none; }
+
+    /* Bottom Navigation */
+    .nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(5, 10, 20, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      z-index: 40;
+    }
+
+    .nav-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      gap: 4px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 7px 4px;
+      border-radius: 11px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-btn.active {
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      top: 16px;
+      transform: translateX(-50%) translateY(-80px);
+      background: #0d223f;
+      border: 1px solid var(--cyan);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      z-index: 90;
+      opacity: 0;
+      transition: all 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 390px;
+      background: #0b1529;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 0 36px rgba(34, 211, 238, 0.2);
+    }
+
+    .modal h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--cyan);
+    }
+
+    .modal p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .empty-state {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 18px 8px;
+    }
+
+    .tip-note {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <div class="app">
+    <!-- Top HUD -->
+    <header class="hud">
+      <div class="hud-top">
+        <div class="brand">
+          <div class="brand-title">Hệ Thống Chiến Thần</div>
+          <div class="brand-date" id="hudDate">Đang tải...</div>
+        </div>
+        <div class="lv-badge" id="hudLevel">LV.1</div>
+      </div>
+
+      <div class="rank-row">
+        <div class="rank-name" id="hudRank">E - Phế nhân</div>
+        <div class="exp-label" id="hudExp">0 / 100 EXP</div>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" id="hudExpBar" style="width:0%"></div>
+      </div>
+
+      <div class="hud-pills">
+        <div class="pill">
+          <div class="pill-val" id="hudCampaign">Còn 5n</div>
+          <div class="pill-lbl" id="hudCampaignLbl">Tiền chiến</div>
+        </div>
+        <div class="pill">
+          <div class="pill-val" id="hudStreak" style="color:var(--green)">0 ngày</div>
+          <div class="pill-lbl">Chuỗi</div>
+        </div>
+        <div class="pill">
+          <div class="pill-val" id="hudRest">0/2</div>
+          <div class="pill-lbl">Nghỉ tuần</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: NHIỆM VỤ -->
+    <section class="view active" id="view-quests">
+      <div id="penaltyContainer"></div>
+
+      <div class="schedule-banner" id="todaySchedule"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Nhiệm vụ Học lực & Kỷ luật</span>
+          <span id="coreProgress">0/5</span>
+        </div>
+        <div id="coreQuestList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Rèn xác hôm nay (Chọn 1 cấp)</span>
+          <span id="bodyProgress">Chưa xong</span>
+        </div>
+        <div class="body-grid" id="bodyGrid"></div>
+        <div class="tip-note" id="bodyTip"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LỊCH 90 NGÀY -->
+    <section class="view" id="view-calendar">
+      <div class="card">
+        <div class="card-title">
+          <span>Lịch chiến dịch 90 ngày</span>
+          <span style="color:var(--yellow)">01/01 → 31/03/2027</span>
+        </div>
+        <div class="month-tabs">
+          <button class="btn" id="tabM1" data-month="1">Tháng 1</button>
+          <button class="btn btn-muted" id="tabM2" data-month="2">Tháng 2</button>
+          <button class="btn btn-muted" id="tabM3" data-month="3">Tháng 3</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span><span class="legend-dot" style="background:var(--green)"></span>Xong 100%</span>
+          <span><span class="legend-dot" style="background:var(--red)"></span>Thiếu</span>
+          <span><span class="legend-dot" style="background:var(--yellow)"></span>Hôm nay</span>
+          <span><span class="legend-dot" style="background:var(--blue)"></span>Sắp tới</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Cột mốc lớn</span></div>
+        <div class="milestone-item">
+          <div class="ms-date">01/01 (T6)</div>
+          <div>Ngày 1 — Khai hỏa chiến dịch (tự bật Penalty nếu bỏ nhiệm vụ).</div>
+        </div>
+        <div class="milestone-item">
+          <div class="ms-date">03/01 (CN)</div>
+          <div>Ngày 3 — Kiểm tra Boss tuần mở màn.</div>
+        </div>
+        <div class="milestone-item">
+          <div class="ms-date">14/01 (T5)</div>
+          <div>Ngày 14 — Chốt GĐ1 (E → D · mục tiêu 13–15 cái chống đẩy).</div>
+        </div>
+        <div class="milestone-item">
+          <div class="ms-date">11/02 (T5)</div>
+          <div>Ngày 42 — Chốt GĐ2 (D → C · lấp gốc Toán/Văn/Anh).</div>
+        </div>
+        <div class="milestone-item">
+          <div class="ms-date">31/03 (T4)</div>
+          <div>Ngày 90 — Tổng kết Chiến Thần Sơ Kỳ (Hạng B).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Lịch phân bổ tuần (T2 → CN)</span></div>
+        <div id="weekScheduleList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SỔ TỬ HUYỆT -->
+    <section class="view" id="view-mistakes">
+      <div class="card">
+        <div class="card-title">
+          <span>Ghi lỗi sai mới</span>
+          <span id="openMistakeCount">0 lỗi mở</span>
+        </div>
+        <div class="form-row">
+          <div>
+            <label class="field-lbl" for="mistakeSubject">Môn học</label>
+            <select class="select" id="mistakeSubject">
+              <option value="Toán">Toán</option>
+              <option value="Tiếng Anh">Tiếng Anh</option>
+              <option value="Ngữ Văn">Ngữ Văn</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:end">
+            <button class="btn btn-yellow btn-block" id="btnBossQuiz">Boss Kiểm Tra</button>
+          </div>
+        </div>
+        <label class="field-lbl" for="mistakeNote">Mô tả lỗi sai & cách sửa ngắn gọn</label>
+        <input class="input" id="mistakeNote" placeholder="VD: Quên đổi dấu khi chuyển vế phương trình..." />
+        <div style="margin-top:8px">
+          <button class="btn btn-block" id="btnAddMistake">+ Lưu vào Sổ tử huyệt</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Danh sách tử huyệt</span>
+          <button class="btn btn-muted" id="btnToggleFixed" style="padding:4px 9px;font-size:11px">Ẩn đã sửa</button>
+        </div>
+        <div id="mistakeList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: CHỈ SỐ & CÀI ĐẶT -->
+    <section class="view" id="view-stats">
+      <div class="card">
+        <div class="card-title"><span>5 Chỉ số Chiến Binh</span></div>
+        <div id="statBars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Cập nhật kỷ lục thể lực</span></div>
+        <div class="form-row">
+          <div>
+            <label class="field-lbl" for="inPushup">Chống đẩy max (cái)</label>
+            <input class="input" id="inPushup" type="number" min="1" />
+          </div>
+          <div>
+            <label class="field-lbl" for="inPlank">Plank max (giây)</label>
+            <input class="input" id="inPlank" type="number" min="5" />
+          </div>
+        </div>
+        <label class="field-lbl" for="inRun">Chạy bộ tốt nhất (km)</label>
+        <input class="input" id="inRun" type="number" min="0.1" step="0.1" />
+        <div style="margin-top:10px">
+          <button class="btn btn-green btn-block" id="btnSaveRecords">Lưu kỷ lục & tự nâng bài tập</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Báo cáo 7 ngày gần nhất</span></div>
+        <div id="historyList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Quản lý dữ liệu</span></div>
+        <div class="form-row">
+          <button class="btn btn-muted" id="btnExport">Sao lưu JSON</button>
+          <button class="btn btn-red" id="btnOpenReset">Reset dữ liệu</button>
+        </div>
+        <div class="tip-note">
+          Cài như app: Mở file bằng <strong>Chrome</strong> → bấm dấu <strong>⋮</strong> → chọn <strong>Thêm vào màn hình chính</strong>. Dữ liệu tự lưu offline trên máy.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-view="quests">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Nhiệm vụ
+      </button>
+      <button class="nav-btn" data-view="calendar">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Lịch 90N
+      </button>
+      <button class="nav-btn" data-view="mistakes">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Tử huyệt
+      </button>
+      <button class="nav-btn" data-view="stats">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Chỉ số
+      </button>
+    </div>
+  </nav>
+
+  <!-- Reset Modal -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal">
+      <h3 style="color:var(--red)">Reset toàn bộ dữ liệu?</h3>
+      <p>Gõ chữ <strong>RESET</strong> để đưa Level, EXP, chuỗi ngày, kỷ lục và Sổ tử huyệt về mặc định (LV.1, 10 cái chống đẩy).</p>
+      <input class="input" id="resetInput" placeholder="Gõ RESET" />
+      <div class="modal-actions">
+        <button class="btn btn-muted" id="btnCancelReset">Hủy</button>
+        <button class="btn btn-red" id="btnConfirmReset">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boss Quiz Modal -->
+  <div class="modal-backdrop" id="quizModal">
+    <div class="modal">
+      <h3>Boss Kiểm Tra Ngẫu Nhiên</h3>
+      <p id="quizCounter">Câu 1/5</p>
+      <div style="background:var(--bg-card-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px">
+        <div class="subj-tag" id="quizSubj" style="display:inline-block;margin-bottom:6px">Toán</div>
+        <div id="quizText" style="font-size:14px;line-height:1.45;font-weight:600"></div>
+      </div>
+      <p style="font-size:12px">Gấp sách lại, tự giải ra nháp rồi đánh giá trung thực:</p>
+      <div class="modal-actions">
+        <button class="btn btn-red" id="btnQuizWrong">Chưa đúng</button>
+        <button class="btn btn-green" id="btnQuizRight">Đã giải đúng</button>
+      </div>
+      <div style="margin-top:8px">
+        <button class="btn btn-muted btn-block" id="btnCloseQuiz">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Modal -->
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal">
+      <h3>Sao lưu dữ liệu JSON</h3>
+      <p>Sao chép đoạn dưới đây để cất dự phòng khi đổi máy hoặc xóa cache trình duyệt:</p>
+      <textarea class="textarea" id="exportArea" rows="6" readonly></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-muted" id="btnCloseExport">Đóng</button>
+        <button class="btn btn-green" id="btnCopyExport">Sao chép</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "chien_than_system_v1";
+      const START_DATE_STR = "2027-01-01";
+      const END_DATE_STR = "2027-03-31";
+      const CAMPAIGN_DAYS = 90;
+
+      const RANKS = [
+        [1, "E - Phế nhân"],
+        [5, "D - Tân binh"],
+        [10, "C - Chiến sĩ"],
+        [20, "B - Tinh anh"],
+        [35, "A - Binh vương"],
+        [50, "S - Chiến thần"]
+      ];
+
+      const WEEKDAY_VN = ["Chủ Nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+      const WEEK_SCHEDULE = [
+        { day: "Thứ 2", text: "Khởi động tuần · Học 4h + Rèn xác Cấp 2" },
+        { day: "Thứ 3", text: "Tăng tải · Học 4h + Rèn xác Cấp 2" },
+        { day: "Thứ 4", text: "Giữa tuần · Học 4h + Rèn xác Cấp 1/2" },
+        { day: "Thứ 5", text: "Phục hồi nhẹ · Học 4h + Đi bộ/giãn cơ" },
+        { day: "Thứ 6", text: "Bùng nổ · Học 4h + Rèn xác Cấp 2/3" },
+        { day: "Thứ 7", text: "Tổng lực · Học 4h + Rèn xác Cấp 2/3" },
+        { day: "Chủ Nhật", text: "BOSS TUẦN · Học 4h + Test max + Ôn Sổ tử huyệt" }
+      ];
+
+      const CORE_QUESTS = [
+        { id: 1, name: "Toán (90 phút)", sub: "2 hiệp × 45p: lý thuyết cốt lõi + tự giải", exp: 40, stats: { INT: 4, FOC: 1 } },
+        { id: 2, name: "Tiếng Anh (75 phút)", sub: "20 từ vựng mới + ngữ pháp / đọc hiểu", exp: 35, stats: { INT: 3, FOC: 1 } },
+        { id: 3, name: "Ngữ Văn (60 phút)", sub: "Đọc hiểu + lập dàn ý / viết đoạn 200 chữ", exp: 30, stats: { WIS: 3, FOC: 1 } },
+        { id: 4, name: "Sổ tử huyệt (15 phút)", sub: "Chốt toàn bộ lỗi sai trong ngày", exp: 15, stats: { WIS: 1, FOC: 2 } },
+        { id: 5, name: "Kỷ luật sinh tồn", sub: "Không ĐT 30p đầu sáng · 2L nước · ngủ <23h", exp: 20, stats: { VIT: 1, FOC: 2 } }
+      ];
+
+      const BODY_LEVELS = [
+        { lv: 1, name: "Cấp 1 · Giữ chuỗi", time: "20p", exp: 20, factor: 0.6, sets: 3, squat: "3×15", plank: "3×30s", cardio: "Tự do", stats: { STR: 1, VIT: 1 } },
+        { lv: 2, name: "Cấp 2 · Tiêu chuẩn", time: "45p", exp: 35, factor: 0.7, sets: 4, squat: "4×20", plank: "3×40s", cardio: "Đi bộ/chạy 15–20p", stats: { STR: 3, VIT: 2 } },
+        { lv: 3, name: "Cấp 3 · Quá tải", time: "75p", exp: 50, factor: 0.75, sets: 4, squat: "4×25", plank: "3×50s", cardio: "Chạy bền 30p", stats: { STR: 4, VIT: 4 } },
+        { lv: 4, name: "Nghỉ phục hồi", time: "Max 2/tuần", exp: 15, factor: 0, sets: 0, squat: "Nghỉ", plank: "Giãn cơ 15p", cardio: "Đi bộ nhẹ 20p", stats: { VIT: 2 } }
+      ];
+
+      // Date helpers (local timezone safe)
+      function toDateStr(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function parseDateStr(str) {
+        const [y, m, d] = str.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function diffDays(aStr, bStr) {
+        const a = parseDateStr(aStr);
+        const b = parseDateStr(bStr);
+        return Math.round((b - a) / 86400000);
+      }
+
+      function getISOWeek(d) {
+        const tmp = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        const dayNum = tmp.getDay() || 7;
+        tmp.setDate(tmp.getDate() + 4 - dayNum);
+        const yearStart = new Date(tmp.getFullYear(), 0, 1);
+        return `${tmp.getFullYear()}-W${Math.ceil((((tmp - yearStart) / 86400000) + 1) / 7)}`;
+      }
+
+      function getTodayStr() {
+        return toDateStr(new Date());
+      }
+
+      function formatVN(str) {
+        const d = parseDateStr(str);
+        return `${WEEKDAY_VN[d.getDay()]}, ${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+      }
+
+      function getRank(level) {
+        let label = RANKS[0][1];
+        for (const [minLv, name] of RANKS) {
+          if (level >= minLv) label = name;
+        }
+        return label;
+      }
+
+      function expNeeded(level) {
+        return 100 + (level - 1) * 20;
+      }
+
+      function defaultState() {
+        const today = getTodayStr();
+        return {
+          date: today,
+          level: 1,
+          exp: 0,
+          streak: 0,
+          lastFullDate: "",
+          stats: { STR: 10, VIT: 10, INT: 10, WIS: 10, FOC: 10 },
+          records: { maxPushup: 10, maxPlank: 30, bestRun: 1.5 },
+          doneCore: [],
+          bodyLevel: 0,
+          restThisWeek: 0,
+          weekKey: getISOWeek(new Date()),
+          penaltyActive: false,
+          penaltyNote: "",
+          mistakes: [],
+          history: {}
+        };
+      }
+
+      function saveState(st) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (e) {
+          // ignore storage errors in restricted environments
+        }
+      }
+
+      function loadState() {
+        let st = defaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            st = Object.assign(defaultState(), parsed);
+            st.stats = Object.assign({ STR: 10, VIT: 10, INT: 10, WIS: 10, FOC: 10 }, parsed.stats || {});
+            st.records = Object.assign({ maxPushup: 10, maxPlank: 30, bestRun: 1.5 }, parsed.records || {});
+            st.doneCore = Array.isArray(parsed.doneCore) ? parsed.doneCore : [];
+            st.mistakes = Array.isArray(parsed.mistakes) ? parsed.mistakes : [];
+            st.history = parsed.history && typeof parsed.history === "object" ? parsed.history : {};
+          }
+        } catch (e) {
+          st = defaultState();
+        }
+
+        const today = getTodayStr();
+        if (st.date !== today) {
+          const prevDate = st.date;
+          const prevFull = st.doneCore.length === CORE_QUESTS.length && st.bodyLevel > 0;
+          st.history[prevDate] = { core: st.doneCore.length, body: st.bodyLevel, full: prevFull };
+
+          const gap = diffDays(prevDate, today);
+          if (prevDate >= START_DATE_STR) {
+            if (gap === 1 && !prevFull) {
+              st.streak = 0;
+              st.penaltyActive = true;
+              st.penaltyNote = "Hôm qua chưa hoàn thành 6/6. Cắt giải trí 24h + làm thêm 50% mục bị bỏ.";
+            } else if (gap > 1) {
+              st.streak = 0;
+              st.penaltyActive = true;
+              st.penaltyNote = "Đứt chuỗi quá 1 ngày! Khởi động lại với 20p thể dục + 1 hiệp Toán ngay.";
+            }
+          }
+
+          const wk = getISOWeek(new Date());
+          if (st.weekKey !== wk) {
+            st.weekKey = wk;
+            st.restThisWeek = 0;
+          }
+
+          st.date = today;
+          st.doneCore = [];
+          st.bodyLevel = 0;
+          saveState(st);
+        }
+        return st;
+      }
+
+      let state = loadState();
+      let activeMonth = 1;
+      let hideFixed = true;
+      let toastTimer = null;
+      let quizQueue = [];
+      let quizIdx = 0;
+      let quizRight = 0;
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+      }
+
+      function addExpAndStats(exp, statsObj) {
+        state.exp += exp;
+        if (statsObj) {
+          for (const [k, v] of Object.entries(statsObj)) {
+            state.stats[k] = (state.stats[k] || 10) + v;
+          }
+        }
+        let leveled = false;
+        while (state.exp >= expNeeded(state.level)) {
+          state.exp -= expNeeded(state.level);
+          state.level += 1;
+          leveled = true;
+        }
+        if (leveled) {
+          showToast(`THĂNG CẤP! LV.${state.level} — ${getRank(state.level)}`);
+        }
+      }
+
+      function updateTodayHistory() {
+        const full = state.doneCore.length === CORE_QUESTS.length && state.bodyLevel > 0;
+        state.history[state.date] = { core: state.doneCore.length, body: state.bodyLevel, full };
+        if (full && state.lastFullDate !== state.date) {
+          state.lastFullDate = state.date;
+          state.streak += 1;
+          addExpAndStats(40, { FOC: 1 });
+          showToast(`100% NGÀY! Chuỗi ${state.streak} ngày (+40 EXP thưởng)`);
+        }
+      }
+
+      function pushupText(lvObj) {
+        if (lvObj.lv === 4) return "Không ép tập";
+        const reps = Math.max(4, Math.round(state.records.maxPushup * lvObj.factor));
+        return `${lvObj.sets}×${reps} cái`;
+      }
+
+      function renderHUD() {
+        const today = state.date;
+        const need = expNeeded(state.level);
+        const pct = Math.min(100, Math.round((state.exp / need) * 100));
+
+        document.getElementById("hudDate").textContent = formatVN(today);
+        document.getElementById("hudLevel").textContent = `LV.${state.level}`;
+        document.getElementById("hudRank").textContent = getRank(state.level);
+        document.getElementById("hudExp").textContent = `${state.exp} / ${need} EXP`;
+        document.getElementById("hudExpBar").style.width = `${pct}%`;
+        document.getElementById("hudStreak").textContent = `${state.streak} ngày`;
+        document.getElementById("hudRest").textContent = `${state.restThisWeek}/2`;
+
+        if (today < START_DATE_STR) {
+          const left = diffDays(today, START_DATE_STR);
+          document.getElementById("hudCampaign").textContent = `Còn ${left}n`;
+          document.getElementById("hudCampaignLbl").textContent = "Tiền chiến";
+        } else {
+          const dayNum = diffDays(START_DATE_STR, today) + 1;
+          document.getElementById("hudCampaign").textContent = `N${Math.min(dayNum, CAMPAIGN_DAYS)}/${CAMPAIGN_DAYS}`;
+          document.getElementById("hudCampaignLbl").textContent =
+            dayNum <= 14 ? "GĐ1: E→D" : dayNum <= 42 ? "GĐ2: D→C" : dayNum <= 90 ? "GĐ3: C→B" : "Hậu chiến";
+        }
+      }
+
+      function renderQuests() {
+        // Penalty
+        const pen = document.getElementById("penaltyContainer");
+        if (state.penaltyActive) {
+          pen.innerHTML = `
+            <div class="penalty-box">
+              <div class="penalty-title">[!] CẢNH BÁO PENALTY</div>
+              <div class="penalty-desc">${state.penaltyNote}</div>
+              <button class="btn btn-red btn-block" id="btnClearPenalty">Đã trả nợ hình phạt</button>
+            </div>`;
+          document.getElementById("btnClearPenalty").addEventListener("click", () => {
+            state.penaltyActive = false;
+            saveState(state);
+            showToast("Đã xóa cảnh báo Penalty. Tiếp tục chiến đấu!");
+            renderAll();
+          });
+        } else {
+          pen.innerHTML = "";
+        }
+
+        // Schedule banner
+        const dow = parseDateStr(state.date).getDay();
+        const schIdx = dow === 0 ? 6 : dow - 1;
+        document.getElementById("todaySchedule").innerHTML =
+          `<strong>Lịch ${WEEK_SCHEDULE[schIdx].day}:</strong> ${WEEK_SCHEDULE[schIdx].text}`;
+
+        // Core quests
+        document.getElementById("coreProgress").textContent = `${state.doneCore.length}/${CORE_QUESTS.length}`;
+        const list = document.getElementById("coreQuestList");
+        list.innerHTML = CORE_QUESTS.map((q) => {
+          const done = state.doneCore.includes(q.id);
+          return `
+            <div class="quest-item ${done ? "done" : ""}" data-qid="${q.id}">
+              <div class="check-box">${done ? "✓" : ""}</div>
+              <div class="quest-info">
+                <div class="quest-name">${q.name}</div>
+                <div class="quest-sub">${q.sub}</div>
+              </div>
+              <div class="quest-exp">${done ? "Xong" : "+" + q.exp}</div>
+            </div>`;
+        }).join("");
+
+        list.querySelectorAll(".quest-item").forEach((el) => {
+          el.addEventListener("click", () => {
+            const id = Number(el.dataset.qid);
+            const q = CORE_QUESTS.find((x) => x.id === id);
+            if (!q) return;
+            if (state.doneCore.includes(id)) {
+              showToast("Nhiệm vụ này hôm nay đã hoàn thành!");
+              return;
+            }
+            state.doneCore.push(id);
+            addExpAndStats(q.exp, q.stats);
+            updateTodayHistory();
+            saveState(state);
+            showToast(`+${q.exp} EXP · Xong ${q.name}`);
+            renderAll();
+          });
+        });
+
+        // Body levels
+        const bProg = document.getElementById("bodyProgress");
+        if (state.bodyLevel > 0) {
+          const sel = BODY_LEVELS.find((b) => b.lv === state.bodyLevel);
+          bProg.textContent = sel ? sel.name : "Đã xong";
+          bProg.style.color = "var(--green)";
+        } else {
+          bProg.textContent = "Chưa xong";
+          bProg.style.color = "var(--yellow)";
+        }
+
+        const grid = document.getElementById("bodyGrid");
+        grid.innerHTML = BODY_LEVELS.map((b) => {
+          const active = state.bodyLevel === b.lv;
+          return `
+            <button class="body-btn ${active ? "active" : ""}" data-lv="${b.lv}">
+              <div class="body-btn-title">
+                <span>${b.name}</span>
+                <span style="color:var(--yellow);font-size:11px">+${b.exp}</span>
+              </div>
+              <div class="body-btn-detail">
+                ${b.time} · Tay: ${pushupText(b)}<br/>
+                Chân: ${b.squat} · Plank: ${b.plank}
+              </div>
+            </button>`;
+        }).join("");
+
+        grid.querySelectorAll(".body-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const lv = Number(btn.dataset.lv);
+            if (state.bodyLevel > 0) {
+              showToast("Hôm nay đã chọn cấp rèn xác rồi!");
+              return;
+            }
+            if (lv === 4 && state.restThisWeek >= 2) {
+              showToast("Đã hết 2 ngày nghỉ tuần này! Chọn Cấp 1 (20p).");
+              return;
+            }
+            const b = BODY_LEVELS.find((x) => x.lv === lv);
+            if (!b) return;
+            if (lv === 4) state.restThisWeek += 1;
+            state.bodyLevel = lv;
+            addExpAndStats(b.exp, b.stats);
+            updateTodayHistory();
+            saveState(state);
+            showToast(`+${b.exp} EXP · Ghi nhận ${b.name}`);
+            renderAll();
+          });
+        });
+
+        document.getElementById("bodyTip").textContent =
+          `Tự tính theo kỷ lục hiện tại: ${state.records.maxPushup} cái chống đẩy tối đa. Phá kỷ lục ở tab Chỉ số để hệ thống tự nâng tải.`;
+      }
+
+      function renderCalendar() {
+        [1, 2, 3].forEach((m) => {
+          const btn = document.getElementById(`tabM${m}`);
+          btn.className = m === activeMonth ? "btn" : "btn btn-muted";
+        });
+
+        const grid = document.getElementById("calGrid");
+        const heads = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+        let html = heads.map((h) => `<div class="cal-head">${h}</div>`).join("");
+
+        const first = new Date(2027, activeMonth - 1, 1);
+        const last = new Date(2027, activeMonth, 0);
+        const startOffset = first.getDay() === 0 ? 6 : first.getDay() - 1;
+
+        for (let i = 0; i < startOffset; i++) {
+          html += `<div class="cal-day empty"></div>`;
+        }
+
+        const today = state.date;
+        for (let d = 1; d <= last.getDate(); d++) {
+          const ds = `2027-${String(activeMonth).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          let cls = "cal-day upcoming";
+          const rec = state.history[ds];
+          if (ds === today) {
+            cls = rec && rec.full ? "cal-day today done" : "cal-day today";
+          } else if (rec && rec.full) {
+            cls = "cal-day done";
+          } else if (ds < today && ds >= START_DATE_STR) {
+            cls = "cal-day miss";
+          }
+          html += `<div class="${cls}">${d}</div>`;
+        }
+        grid.innerHTML = html;
+
+        document.getElementById("weekScheduleList").innerHTML = WEEK_SCHEDULE.map(
+          (w) => `<div class="milestone-item"><div class="ms-date">${w.day}</div><div>${w.text}</div></div>`
+        ).join("");
+      }
+
+      function renderMistakes() {
+        const openItems = state.mistakes.filter((m) => !m.fixed);
+        document.getElementById("openMistakeCount").textContent = `${openItems.length} lỗi mở`;
+        document.getElementById("btnToggleFixed").textContent = hideFixed ? "Hiện đã sửa" : "Ẩn đã sửa";
+
+        const shown = hideFixed ? openItems : state.mistakes;
+        const container = document.getElementById("mistakeList");
+        if (!shown.length) {
+          container.innerHTML = `<div class="empty-state">Chưa có lỗi sai nào ở mục này. Mỗi tối ghi 1–3 lỗi sẽ giúp lên điểm cực nhanh!</div>`;
+          return;
+        }
+
+        container.innerHTML = shown.map((m) => {
+          const realIdx = state.mistakes.indexOf(m);
+          return `
+            <div class="mistake-item ${m.fixed ? "fixed" : ""}">
+              <div style="flex:1;min-width:0">
+                <div style="margin-bottom:4px;display:flex;gap:6px;align-items:center">
+                  <span class="subj-tag">${m.subject}</span>
+                  <span style="font-size:10px;color:var(--muted)">${m.date || ""}</span>
+                </div>
+                <div style="font-size:13px;line-height:1.4;word-break:break-word">${escapeHtml(m.note)}</div>
+              </div>
+              <button class="btn ${m.fixed ? "btn-muted" : "btn-green"}" data-midx="${realIdx}" style="padding:6px 9px;font-size:11px">
+                ${m.fixed ? "Mở lại" : "Đã sửa"}
+              </button>
+            </div>`;
+        }).join("");
+
+        container.querySelectorAll("button[data-midx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.midx);
+            const item = state.mistakes[idx];
+            if (!item) return;
+            if (!item.fixed) {
+              item.fixed = true;
+              addExpAndStats(5, { WIS: 1 });
+              showToast("Đã xóa 1 tử huyệt! (+5 EXP)");
+            } else {
+              item.fixed = false;
+            }
+            saveState(state);
+            renderAll();
+          });
+        });
+      }
+
+      function renderStats() {
+        const defs = [
+          { key: "STR", label: "STR · Sức mạnh", cls: "stat-str" },
+          { key: "VIT", label: "VIT · Sức bền", cls: "stat-vit" },
+          { key: "INT", label: "INT · Trí tuệ", cls: "stat-int" },
+          { key: "WIS", label: "WIS · Minh mẫn", cls: "stat-wis" },
+          { key: "FOC", label: "FOC · Tập trung", cls: "stat-foc" }
+        ];
+        const maxVal = Math.max(30, ...defs.map((d) => state.stats[d.key] || 10));
+        document.getElementById("statBars").innerHTML = defs.map((d) => {
+          const val = state.stats[d.key] || 10;
+          const pct = Math.min(100, Math.round((val / maxVal) * 100));
+          return `
+            <div class="stat-row">
+              <div class="stat-top"><span>${d.label}</span><span>${val}</span></div>
+              <div class="bar-track"><div class="bar-fill ${d.cls}" style="width:${pct}%"></div></div>
+            </div>`;
+        }).join("");
+
+        document.getElementById("inPushup").value = state.records.maxPushup;
+        document.getElementById("inPlank").value = state.records.maxPlank;
+        document.getElementById("inRun").value = state.records.bestRun;
+
+        const keys = Object.keys(state.history).sort().slice(-7).reverse();
+        const hist = document.getElementById("historyList");
+        if (!keys.length) {
+          hist.innerHTML = `<div class="empty-state">Chưa có lịch sử. Hoàn thành nhiệm vụ hôm nay để ghi dấu ngày đầu tiên!</div>`;
+        } else {
+          hist.innerHTML = keys.map((k) => {
+            const h = state.history[k];
+            const tag = h.full
+              ? `<span style="color:var(--green);font-weight:800">XONG 100%</span>`
+              : `<span style="color:var(--yellow);font-weight:700">${h.core}/5 · C${h.body}</span>`;
+            return `<div class="history-row"><span>${k}</span>${tag}</div>`;
+          }).join("");
+        }
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function renderAll() {
+        renderHUD();
+        renderQuests();
+        renderCalendar();
+        renderMistakes();
+        renderStats();
+      }
+
+      // Nav switching
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.view;
+          document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${target}`));
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      // Month tabs
+      [1, 2, 3].forEach((m) => {
+        document.getElementById(`tabM${m}`).addEventListener("click", () => {
+          activeMonth = m;
+          renderCalendar();
+        });
+      });
+
+      // Add mistake
+      document.getElementById("btnAddMistake").addEventListener("click", () => {
+        const subj = document.getElementById("mistakeSubject").value;
+        const noteEl = document.getElementById("mistakeNote");
+        const note = noteEl.value.trim();
+        if (!note) {
+          showToast("Nhập nội dung lỗi sai trước đã!");
+          return;
+        }
+        state.mistakes.unshift({ subject: subj, note, fixed: false, date: state.date });
+        noteEl.value = "";
+        saveState(state);
+        showToast("Đã lưu vào Sổ tử huyệt!");
+        renderMistakes();
+      });
+
+      document.getElementById("btnToggleFixed").addEventListener("click", () => {
+        hideFixed = !hideFixed;
+        renderMistakes();
+      });
+
+      // Boss quiz
+      function showQuizStep() {
+        const item = quizQueue[quizIdx];
+        document.getElementById("quizCounter").textContent = `Câu ${quizIdx + 1}/${quizQueue.length}`;
+        document.getElementById("quizSubj").textContent = item.subject;
+        document.getElementById("quizText").textContent = item.note;
+      }
+
+      function finishQuiz(ok) {
+        if (ok) {
+          quizRight += 1;
+          quizQueue[quizIdx].fixed = true;
+        }
+        quizIdx += 1;
+        if (quizIdx >= quizQueue.length) {
+          document.getElementById("quizModal").classList.remove("open");
+          if (quizRight === quizQueue.length) {
+            addExpAndStats(25, { INT: 1, WIS: 1 });
+            showToast(`HOÀN HẢO ${quizRight}/${quizQueue.length}! (+25 EXP)`);
+          } else {
+            showToast(`Kết quả Boss: ${quizRight}/${quizQueue.length}. Ôn lại lỗi chưa đúng!`);
+          }
+          saveState(state);
+          renderAll();
+        } else {
+          showQuizStep();
+        }
+      }
+
+      document.getElementById("btnBossQuiz").addEventListener("click", () => {
+        const openItems = state.mistakes.filter((m) => !m.fixed);
+        if (!openItems.length) {
+          showToast("Chưa có lỗi sai nào đang mở để kiểm tra!");
+          return;
+        }
+        quizQueue = [...openItems].sort(() => Math.random() - 0.5).slice(0, 5);
+        quizIdx = 0;
+        quizRight = 0;
+        showQuizStep();
+        document.getElementById("quizModal").classList.add("open");
+      });
+
+      document.getElementById("btnQuizRight").addEventListener("click", () => finishQuiz(true));
+      document.getElementById("btnQuizWrong").addEventListener("click", () => finishQuiz(false));
+      document.getElementById("btnCloseQuiz").addEventListener("click", () => {
+        document.getElementById("quizModal").classList.remove("open");
+        saveState(state);
+        renderAll();
+      });
+
+      // Save records
+      document.getElementById("btnSaveRecords").addEventListener("click", () => {
+        const p = parseInt(document.getElementById("inPushup").value, 10);
+        const pl = parseInt(document.getElementById("inPlank").value, 10);
+        const rk = parseFloat(document.getElementById("inRun").value);
+        const bonuses = [];
+        if (p > 0) {
+          if (p > state.records.maxPushup) {
+            addExpAndStats(20, { STR: 2 });
+            bonuses.push(`Tay ${state.records.maxPushup}→${p}`);
+          }
+          state.records.maxPushup = p;
+        }
+        if (pl > 0) {
+          if (pl > state.records.maxPlank) {
+            addExpAndStats(15, { VIT: 1 });
+            bonuses.push(`Plank ${state.records.maxPlank}→${pl}s`);
+          }
+          state.records.maxPlank = pl;
+        }
+        if (rk > 0) {
+          const rRound = Math.round(rk * 100) / 100;
+          if (rRound > state.records.bestRun) {
+            addExpAndStats(20, { VIT: 2 });
+            bonuses.push(`Chạy ${state.records.bestRun}→${rRound}km`);
+          }
+          state.records.bestRun = rRound;
+        }
+        saveState(state);
+        showToast(bonuses.length ? `PHÁ KỶ LỤC: ${bonuses.join(", ")}` : "Đã cập nhật kỷ lục!");
+        renderAll();
+      });
+
+      // Export JSON
+      document.getElementById("btnExport").addEventListener("click", () => {
+        document.getElementById("exportArea").value = JSON.stringify(state, null, 2);
+        document.getElementById("exportModal").classList.add("open");
+      });
+      document.getElementById("btnCloseExport").addEventListener("click", () => {
+        document.getElementById("exportModal").classList.remove("open");
+      });
+      document.getElementById("btnCopyExport").addEventListener("click", () => {
+        const ta = document.getElementById("exportArea");
+        ta.select();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(ta.value).catch(() => document.execCommand("copy"));
+          } else {
+            document.execCommand("copy");
+          }
+        } catch (e) {
+          // ignore
+        }
+        showToast("Đã sao chép dữ liệu JSON!");
+      });
+
+      // Reset modal
+      document.getElementById("btnOpenReset").addEventListener("click", () => {
+        document.getElementById("resetInput").value = "";
+        document.getElementById("resetModal").classList.add("open");
+      });
+      document.getElementById("btnCancelReset").addEventListener("click", () => {
+        document.getElementById("resetModal").classList.remove("open");
+      });
+      document.getElementById("btnConfirmReset").addEventListener("click", () => {
+        const val = document.getElementById("resetInput").value.trim().toUpperCase();
+        if (val !== "RESET") {
+          showToast("Gõ đúng chữ RESET để xác nhận!");
+          return;
+        }
+        state = defaultState();
+        saveState(state);
+        document.getElementById("resetModal").classList.remove("open");
+        showToast("Đã reset hệ thống về LV.1!");
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
