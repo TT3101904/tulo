@@ -194,6 +194,72 @@
       transition: width 0.35s ease;
     }
 
+    .bar-fill.virtue-bar {
+      background: linear-gradient(90deg, #f472b6, #fde047, #34d399);
+    }
+    .virtue-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 10px;
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+    .virtue-label {
+      font-weight: 800;
+      color: #f9a8d4;
+    }
+    .deed-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card-2);
+      border: 1px solid rgba(244, 114, 182, 0.24);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 7px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .deed-item.done {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .deed-check {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 7px;
+      border: 2px solid rgba(244, 114, 182, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: #052e16;
+    }
+    .deed-item.done .deed-check {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+    .deed-name {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .deed-item.done .deed-name {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .deed-pts {
+      font-size: 11px;
+      font-weight: 800;
+      color: #f9a8d4;
+      white-space: nowrap;
+    }
+    .deed-item.done .deed-pts { color: var(--ok); }
+
     .bar-fill.stat-str { background: linear-gradient(90deg, #c2410c, #f59e0b); }
     .bar-fill.stat-vit { background: linear-gradient(90deg, #059669, #34d399); }
     .bar-fill.stat-int { background: linear-gradient(90deg, #0ea5e9, #2dd4bf); }
@@ -399,6 +465,149 @@
       margin-left: 4px;
     }
 
+    /* Interactive Skill Tree */
+    .branch-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .branch-tabs::-webkit-scrollbar { display: none; }
+    .branch-pill {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .branch-pill.active {
+      border-color: var(--border-strong);
+      background: var(--accent-bg);
+      color: var(--accent-soft);
+    }
+    .tree-wrap {
+      position: relative;
+      padding-left: 18px;
+    }
+    .tree-wrap::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), rgba(52, 211, 153, 0.35), rgba(148, 163, 184, 0.15));
+      border-radius: 2px;
+    }
+    .skill-node {
+      position: relative;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      transition: all 0.2s ease;
+    }
+    .skill-node::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      top: 22px;
+      width: 12px;
+      height: 2px;
+      background: var(--border-strong);
+    }
+    .skill-node::after {
+      content: "";
+      position: absolute;
+      left: -15px;
+      top: 18px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--muted);
+    }
+    .skill-node.unlocked {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 14px rgba(230, 184, 92, 0.08);
+    }
+    .skill-node.unlocked::after {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+    .skill-node.mastered {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(16, 185, 129, 0.09);
+    }
+    .skill-node.mastered::after {
+      border-color: var(--ok);
+      background: var(--ok);
+    }
+    .skill-node.locked {
+      opacity: 0.52;
+      filter: grayscale(0.35);
+    }
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .skill-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .skill-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .skill-badge.locked { background: rgba(148,163,184,0.14); color: var(--muted); }
+    .skill-badge.unlocked { background: var(--accent-bg); color: var(--accent-soft); }
+    .skill-badge.mastered { background: rgba(52,211,153,0.18); color: var(--ok); }
+    .skill-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+      margin-bottom: 7px;
+    }
+    .skill-task {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-soft);
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--accent);
+      padding: 6px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .skill-foot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skill-req {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
     /* Extra Breakthrough Trials */
     .trial-card {
       background: linear-gradient(145deg, var(--bg-card-2), rgba(168, 85, 247, 0.08));
@@ -537,7 +746,7 @@
 
     /* Bottom Nav */
     .nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--hud-bot-bg); backdrop-filter: blur(12px); border-top: 1px solid var(--border); z-index: 40; }
-    .nav-inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 4px; }
+    .nav-inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 2px; }
 
     .nav-btn {
       background: transparent;
@@ -603,6 +812,7 @@
         <div class="brand">
           <div class="brand-title" id="hudTitle">Bế Quan Tu Tiên Hệ Thống</div>
           <div class="brand-date" id="hudDate">Đang tải...</div>
+          <div style="font-size:10.5px;font-weight:800;color:var(--accent-2);letter-spacing:0.4px;margin-top:2px" id="hudGoal">Đích đến: Võ Sư · Tiến Sĩ</div>
         </div>
         <div class="hud-actions">
           <button class="theme-toggle" id="btnToggleTheme">⇄ Solo</button>
@@ -616,6 +826,14 @@
       </div>
       <div class="bar-track">
         <div class="bar-fill" id="hudExpBar" style="width:0%"></div>
+      </div>
+
+      <div class="virtue-row">
+        <span class="virtue-label" id="hudVirtueTitle">Công Đức · Khởi Tâm</span>
+        <span class="exp-label" id="hudVirtueVal">0 điểm (độc lập)</span>
+      </div>
+      <div class="bar-track" style="height:8px">
+        <div class="bar-fill virtue-bar" id="hudVirtueBar" style="width:0%"></div>
       </div>
 
       <div class="hud-pills">
@@ -668,19 +886,35 @@
           <button class="btn btn-muted" id="btnOpenAddTrial" style="padding:7px 10px;font-size:11px;white-space:nowrap">+ Tự tạo</button>
         </div>
       </div>
+
+      <div class="card" style="border-color: rgba(244, 114, 182, 0.36);">
+        <div class="card-title">
+          <span id="titleVirtueCard" style="color:#f9a8d4">Công Đức · Đạo Đức Làm Người</span>
+          <span id="virtueTotalBadge" style="color:var(--muted)">0 điểm</span>
+        </div>
+        <div id="deedList"></div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input class="input" id="inCustomDeed" placeholder="Thêm việc tốt (VD: phụ mẹ nấu cơm...)" style="padding:8px 10px;font-size:13px" />
+          <button class="btn" id="btnAddDeed" style="padding:8px 12px;font-size:12px;white-space:nowrap;border-color:rgba(244,114,182,0.55);color:#f9a8d4;background:rgba(244,114,182,0.12)">+ Thêm</button>
+        </div>
+        <div class="tip-note" id="virtueNote">Thanh riêng biệt — không cộng Level hay Linh Lực/EXP, không tính phạt nếu bỏ qua.</div>
+      </div>
     </section>
 
     <!-- VIEW 2 -->
     <section class="view" id="view-calendar">
       <div class="card">
         <div class="card-title">
-          <span id="titleCalendar">Bế Quan Lục 90 Ngày</span>
-          <span style="color:var(--accent-soft)">01/01 → 31/03/2027</span>
+          <span id="titleCalendar">Lịch Hành Trình Dài Hạn</span>
+          <span id="calMonthStats" style="color:var(--ok)">0 ngày</span>
         </div>
-        <div class="month-tabs">
-          <button class="btn" id="tabM1">Tháng 1</button>
-          <button class="btn btn-muted" id="tabM2">Tháng 2</button>
-          <button class="btn btn-muted" id="tabM3">Tháng 3</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px">
+          <button class="btn btn-muted" id="btnPrevMonth" style="padding:7px 12px">‹</button>
+          <div style="text-align:center;flex:1">
+            <div id="calMonthLabel" style="font-size:15px;font-weight:800;color:var(--accent-soft)">Tháng 01/2027</div>
+            <button class="btn btn-muted" id="btnTodayMonth" style="padding:3px 9px;font-size:10px;margin-top:4px">Về tháng hiện tại</button>
+          </div>
+          <button class="btn btn-muted" id="btnNextMonth" style="padding:7px 12px">›</button>
         </div>
         <div class="cal-grid" id="calGrid"></div>
         <div class="cal-legend" id="calLegend"></div>
@@ -694,6 +928,25 @@
       <div class="card">
         <div class="card-title"><span id="titleWeek">Thời Khóa Biểu (T2 → CN)</span></div>
         <div id="weekScheduleList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW SKILL TREE -->
+    <section class="view" id="view-skills">
+      <div class="card">
+        <div class="card-title">
+          <span id="titleSkillTree">Cây Công Pháp · Kỹ Năng</span>
+          <span id="skillProgressBadge" style="color:var(--ok)">0/0</span>
+        </div>
+        <div class="bar-track" style="height:8px;margin-bottom:10px">
+          <div class="bar-fill" id="skillTotalBar" style="width:0%"></div>
+        </div>
+        <div class="branch-tabs" id="branchTabs"></div>
+        <div class="tree-wrap" id="skillTreeList"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px">
+          <div class="tip-note" style="margin:0;flex:1">Vượt đủ bước sẽ <strong>Thành thạo</strong> và mở nhánh tiếp — hướng tới đỉnh <strong>Võ Sư · Tiến Sĩ</strong>.</div>
+          <button class="btn btn-muted" id="btnOpenAddSkill" style="padding:7px 10px;font-size:11px;white-space:nowrap">+ Thêm nhánh</button>
+        </div>
       </div>
     </section>
 
@@ -786,6 +1039,10 @@
         <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span id="navCal">Bế quan</span>
       </button>
+      <button class="nav-btn" data-view="skills">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M12 7.5V12M12 12L6 15.5M12 12l6 3.5"/></svg>
+        <span id="navSkills">Kỹ năng</span>
+      </button>
       <button class="nav-btn" data-view="mistakes">
         <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span id="navMistakes">Phản tỉnh</span>
@@ -859,6 +1116,31 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="skillModal">
+    <div class="modal">
+      <h3 id="skillModalTitle">Thêm Kỹ Năng Mới</h3>
+      <p>Gắn thêm kỹ năng vào một nhánh cây để tự mở rộng lộ trình:</p>
+      <label class="field-lbl" for="inSkillBranch">Nhánh cây</label>
+      <select class="select" id="inSkillBranch" style="margin-bottom:8px">
+        <option value="martial">Võ thuật (Muay Thái)</option>
+        <option value="study">Học tập</option>
+        <option value="life">Đời sống</option>
+        <option value="tech">Công nghệ</option>
+        <option value="eng">Kỹ thuật & Tư duy</option>
+      </select>
+      <label class="field-lbl" for="inSkillName">Tên kỹ năng</label>
+      <input class="input" id="inSkillName" placeholder="VD: Quét trụ thấp, Giải phương trình..." style="margin-bottom:8px" />
+      <label class="field-lbl" for="inSkillDesc">Mô tả ngắn</label>
+      <input class="input" id="inSkillDesc" placeholder="VD: Đòn đánh nhanh gọn, giữ thăng bằng" style="margin-bottom:8px" />
+      <label class="field-lbl" for="inSkillTask">Nhiệm vụ cụ thể để +1 bước</label>
+      <input class="input" id="inSkillTask" placeholder="VD: Thực hiện 50 lần/buổi đúng form" />
+      <div class="modal-actions">
+        <button class="btn btn-muted" id="btnCancelSkill">Hủy</button>
+        <button class="btn btn-green" id="btnSaveSkill">Thêm vào cây</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="exportModal">
     <div class="modal">
       <h3>Sao lưu dữ liệu JSON</h3>
@@ -882,6 +1164,7 @@
           metaColor: "#070a0d",
           favicon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0d'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23e6b85c' stroke-width='3'/%3E%3Cpath d='M32 12a20 20 0 0 1 0 40 10 10 0 0 1 0-20 10 10 0 0 0 0-20z' fill='%232dd4bf'/%3E%3C/svg%3E",
           title: "Bế Quan Tu Tiên Hệ Thống",
+          goalLabel: "Đích đến: Võ Sư · Tiến Sĩ (Tông Sư · Đại Học Sĩ)",
           toggleLabel: "⇄ Solo",
           lvPrefix: "Tầng ",
           expUnit: "Linh Lực",
@@ -891,7 +1174,7 @@
           phases: ["Luyện Khí", "Trúc Cơ", "Kim Đan", "Viên mãn"],
           realms: [
             [1, "Phàm Nhân"], [5, "Luyện Khí Kỳ"], [10, "Trúc Cơ Kỳ"],
-            [20, "Kim Đan Kỳ"], [35, "Nguyên Anh Kỳ"], [50, "Hóa Thần Chiến Tôn"]
+            [20, "Kim Đan Kỳ"], [35, "Nguyên Anh Kỳ"], [50, "Tông Sư · Đại Học Sĩ"]
           ],
           coreTitle: "Công Khóa Nội Tu (4 Tiếng)",
           bodyTitle: "Luyện Thể Ngoại Tu (Chọn 1)",
@@ -902,17 +1185,17 @@
           penaltyBtn: "Đã trảm Tâm Ma",
           penaltyMsg1: "Hôm qua đứt đoạn công khóa. Nghiêm cấm giải trí 24h + bổ sung 50% phần bị bỏ để trảm Tâm Ma!",
           penaltyMsg2: "Tâm Ma xâm nhập quá 1 ngày! Luyện thể 20p + 1 hiệp Toán ngay để ổn định đạo tâm.",
-          calTitle: "Bế Quan Lục 90 Ngày",
+          calTitle: "Bế Quan Lục · Dài Hạn",
           calDone: "Viên mãn",
           calMiss: "Thất thủ",
           msTitle: "Thiên Kiếp & Cột Mốc Đột Phá",
           weekTitle: "Thời Khóa Biểu (T2 → CN)",
           milestones: [
-            ["01/01 (T6)", "Ngày 1 — Khai sơn bế quan (bắt đầu tính Tâm Ma nếu bỏ công khóa)."],
-            ["03/01 (CN)", "Ngày 3 — Tiểu kiếp tuần mở màn."],
-            ["14/01 (T5)", "Ngày 14 — Đột phá Luyện Khí Kỳ (13–15 cái chống đẩy)."],
-            ["11/02 (T5)", "Ngày 42 — Đột phá Trúc Cơ Kỳ (lấp gốc Toán/Văn/Anh)."],
-            ["31/03 (T4)", "Ngày 90 — Viên mãn xuất quan, tiến cảnh Kim Đan Sơ Kỳ."]
+            ["01/01/2027", "Ngày 1 — Khai sơn hành trình (không giới hạn thời gian)."],
+            ["Tháng 1", "30 ngày đầu — Dựng móng kỷ luật 4h học + Muay Thái."],
+            ["Tháng 3", "90 ngày — Vượt mốc nhập môn, lấp gốc Toán / Văn / Anh."],
+            ["Tháng 6", "180 ngày — Ổn định nền tảng võ thuật & bứt phá điểm số."],
+            ["1 Năm+", "365+ ngày — Tu luyện xuyên suốt tới Tông Sư · Đại Học Sĩ."]
           ],
           weekSchedule: [
             ["Thứ 2", "Khai mạch · Nội tu 4h + Đoán Cốt"],
@@ -1019,12 +1302,30 @@
               { tag: "Quyền Đạo III", name: "Muay Thái · 10 Hiệp & 100 Gối", sub: "Chinh phục thể lực võ sĩ thực thụ", exp: 250, stats: { STR: 7, VIT: 7 } }
             ]}
           ],
-          nav: ["Công khóa", "Bế quan", "Phản tỉnh", "Căn cốt"]
+          virtueName: "Công Đức",
+          virtueCardTitle: "Công Đức · Tu Tâm Hành Thiện",
+          virtueRanks: [[0, "Khởi Tâm"], [50, "Hướng Thiện"], [150, "Thuần Hậu"], [300, "Đức Hạnh"], [500, "Đại Công Đức"]],
+          virtueNote: "Không tăng Tầng hay Linh Lực, không tính Tâm Ma — chỉ bồi đắp nhân phẩm và sự an yên.",
+          deeds: [
+            { id: "sweep", name: "Quét nhà, lau dọn gọn gàng", pts: 10 },
+            { id: "dishes", name: "Rửa bát / dọn mâm cơm", pts: 10 },
+            { id: "bed", name: "Gấp chăn màn, sắp xếp góc học tập", pts: 10 },
+            { id: "parents", name: "Hỏi thăm / phụ giúp bố mẹ việc nhà", pts: 15 },
+            { id: "kind", name: "Làm 1 việc tử tế / giữ bình tĩnh không cáu gắt", pts: 15 }
+          ],
+          skillTreeTitle: "Cây Công Pháp · Kỹ Năng",
+          skillLocked: "Phong ấn",
+          skillUnlocked: "Đang tu",
+          skillMastered: "Viên mãn",
+          skillPracticeBtn: "Luyện +1",
+          skillNavLabel: "Công pháp",
+          nav: ["Công khóa", "Lịch", "Phản tỉnh", "Căn cốt"]
         },
         solo: {
           metaColor: "#050a14",
           favicon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a14'/%3E%3Cpath d='M32 10L50 20v24L32 54 14 44V20z' fill='none' stroke='%2322d3ee' stroke-width='4'/%3E%3Cpath d='M32 20l10 18H22z' fill='%2322d3ee'/%3E%3C/svg%3E",
           title: "Hệ Thống Chiến Thần",
+          goalLabel: "Đích đến: Võ Sư · Tiến Sĩ",
           toggleLabel: "⇄ Tu Tiên",
           lvPrefix: "LV.",
           expUnit: "EXP",
@@ -1034,7 +1335,7 @@
           phases: ["GĐ1: E→D", "GĐ2: D→C", "GĐ3: C→B", "Hậu chiến"],
           realms: [
             [1, "E - Phế nhân"], [5, "D - Tân binh"], [10, "C - Chiến sĩ"],
-            [20, "B - Tinh anh"], [35, "A - Binh vương"], [50, "S - Chiến thần"]
+            [20, "B - Tinh anh"], [35, "A - Binh vương"], [50, "S - Võ Sư · Tiến Sĩ"]
           ],
           coreTitle: "Nhiệm vụ Học lực & Kỷ luật",
           bodyTitle: "Rèn xác hôm nay (Chọn 1)",
@@ -1045,17 +1346,17 @@
           penaltyBtn: "Đã trả nợ hình phạt",
           penaltyMsg1: "Hôm qua chưa hoàn thành 6/6. Cắt giải trí 24h + làm thêm 50% mục bị bỏ.",
           penaltyMsg2: "Đứt chuỗi quá 1 ngày! Khởi động lại với 20p thể dục + 1 hiệp Toán ngay.",
-          calTitle: "Lịch Chiến Dịch 90 Ngày",
+          calTitle: "Lịch Hành Trình · Dài Hạn",
           calDone: "Xong 100%",
           calMiss: "Thiếu",
           msTitle: "Cột Mốc Lớn",
           weekTitle: "Lịch Phân Bổ Tuần (T2 → CN)",
           milestones: [
-            ["01/01 (T6)", "Ngày 1 — Khai hỏa chiến dịch (tự bật Penalty nếu bỏ nhiệm vụ)."],
-            ["03/01 (CN)", "Ngày 3 — Kiểm tra Boss tuần mở màn."],
-            ["14/01 (T5)", "Ngày 14 — Chốt GĐ1 (E → D · 13–15 cái chống đẩy)."],
-            ["11/02 (T5)", "Ngày 42 — Chốt GĐ2 (D → C · lấp gốc Toán/Văn/Anh)."],
-            ["31/03 (T4)", "Ngày 90 — Tổng kết Chiến Thần Sơ Kỳ (Hạng B)."]
+            ["01/01/2027", "Ngày 1 — Khởi hành dài hạn (không giới hạn 3 tháng)."],
+            ["Tháng 1", "30 ngày đầu — Hình thành phản xạ học 4h + Muay Thái."],
+            ["Tháng 3", "90 ngày — Hoàn thành móng Toán / Văn / Anh vững chắc."],
+            ["Tháng 6", "180 ngày — Chinh phục đề HSG / ĐGNL & nâng tầm võ thuật."],
+            ["1 Năm+", "365+ ngày — Kiên trì đường dài tới Võ Sư · Tiến Sĩ."]
           ],
           weekSchedule: [
             ["Thứ 2", "Khởi động tuần · Học 4h + Rèn xác Cấp 2"],
@@ -1162,11 +1463,111 @@
               { tag: "Rank S · Stage 3", name: "Muay Thái · 10 Hiệp & 100 Gối", sub: "Chinh phục thể lực võ sĩ thực thụ", exp: 250, stats: { STR: 7, VIT: 7 } }
             ]}
           ],
-          nav: ["Nhiệm vụ", "Lịch 90N", "Tử huyệt", "Chỉ số"]
+          virtueName: "Đạo Đức",
+          virtueCardTitle: "Đạo Đức · Nhân Cách Làm Người",
+          virtueRanks: [[0, "Khởi Đầu"], [50, "Tử Tế"], [150, "Đáng Tin"], [300, "Trụ Cột"], [500, "Đại Nhân Cách"]],
+          virtueNote: "Thanh riêng — không cộng LV hay EXP, không tính Penalty — chỉ đo bản lĩnh làm người.",
+          deeds: [
+            { id: "sweep", name: "Quét nhà, lau dọn gọn gàng", pts: 10 },
+            { id: "dishes", name: "Rửa bát / dọn mâm cơm", pts: 10 },
+            { id: "bed", name: "Gấp chăn màn, sắp xếp góc học tập", pts: 10 },
+            { id: "parents", name: "Hỏi thăm / phụ giúp bố mẹ việc nhà", pts: 15 },
+            { id: "kind", name: "Làm 1 việc tử tế / giữ bình tĩnh không cáu gắt", pts: 15 }
+          ],
+          skillTreeTitle: "Cây Kỹ Năng (Skill Tree)",
+          skillLocked: "Khóa",
+          skillUnlocked: "Đang học",
+          skillMastered: "Mastered",
+          skillPracticeBtn: "Tập +1",
+          skillNavLabel: "Kỹ năng",
+          nav: ["Nhiệm vụ", "Lịch", "Tử huyệt", "Chỉ số"]
         }
       };
 
       const WEEKDAY_VN = ["Chủ Nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+
+      const SKILL_BRANCHES = [
+        { id: "martial", label: "Võ thuật" },
+        { id: "study", label: "Học tập" },
+        { id: "life", label: "Đời sống" },
+        { id: "tech", label: "Công nghệ" },
+        { id: "eng", label: "Kỹ thuật" }
+      ];
+
+      const BASE_SKILLS = [
+        // ================= VÕ THUẬT (MUAY THÁI) - 20 kỹ năng =================
+        { id: "m_stance", branch: "martial", name: "Tư thế thủ & Bộ pháp (Footwork)", desc: "Trọng tâm cân bằng, bước nhỏ trượt đều, không bắt chéo chân.", task: "Di chuyển 4 hướng giữ thủ cao trong 3 hiệp × 2 phút", req: null, steps: 3 },
+        { id: "m_jab", branch: "martial", name: "Đấm thẳng (Jab)", desc: "Xoay hông nhẹ, ra đòn nhanh và thu tay về che cằm ngay.", task: "Đấm thẳng (Jab) 100 cái/buổi (4×25, thu tay che cằm)", req: "m_stance", steps: 3 },
+        { id: "m_cross", branch: "martial", name: "Đấm chéo (Cross)", desc: "Xoay mũi chân sau, truyền lực từ hông lên nắm đấm thẳng.", task: "Đấm chéo (Cross) 100 cái/buổi (4×25, xoay hông & mũi chân sau)", req: "m_jab", steps: 3 },
+        { id: "m_12", branch: "martial", name: "Combo 1–2 & Thủ cao", desc: "Nối liền Jab–Cross nhịp gọn, cằm luôn ép sát vai.", task: "Thực hiện 60 combo Jab–Cross liên hoàn (3×20 combo, nghỉ 45s)", req: "m_cross", steps: 3 },
+        { id: "m_block", branch: "martial", name: "Chắn đòn & Thủ kín (Guard/Shell)", desc: "Khép khuỷu bảo vệ sườn, găng/cẳng tay ôm gọn thái dương.", task: "Tập tư thế chắn cao/thấp + chuyển nhanh 3 hiệp × 2 phút", req: "m_12", steps: 3 },
+        { id: "m_check", branch: "martial", name: "Chặn đá (Leg Check)", desc: "Nâng gối đúng góc đón cẳng chân, không mất thăng bằng.", task: "Thực hiện 60 lần Check chân (30 trái + 30 phải), giữ trụ vững", req: "m_block", steps: 3 },
+        { id: "m_parry", branch: "martial", name: "Gạt đòn thẳng (Parry)", desc: "Gạt nhẹ lòng bàn tay chệch đường đấm đối thủ, mở góc phản.", task: "60 lần gạt tay trái/phải + phản ngay 1 đòn Jab", req: "m_block", steps: 3 },
+        { id: "m_slip", branch: "martial", name: "Né đòn (Slip / Duck / Pull-back)", desc: "Lách đầu khỏi trục thẳng, không nhắm mắt, không cúi thấp quá.", task: "80 lần né (Slip trái/phải, Duck, Pull-back) trước gương/đối tác", req: "m_parry", steps: 3 },
+        { id: "m_reflex", branch: "martial", name: "Phản xạ & Tốc độ nhìn đòn", desc: "Giữ mắt mở, đọc vai–hông đối thủ, phản ứng không do dự.", task: "3 hiệp × 2p tập phản xạ (tự hô/người hô đòn bất ngờ hoặc bóng phản xạ)", req: "m_slip", steps: 3 },
+        { id: "m_hook", branch: "martial", name: "Móc ngang (Hook)", desc: "Khuỷu tay ngang vai, xoay thân trước tung đòn ngắn chắc.", task: "80 đòn Hook mỗi tay hoặc 4×20 combo Jab–Cross–Hook chuẩn form", req: "m_12", steps: 3 },
+        { id: "m_uppercut", branch: "martial", name: "Móc lên (Uppercut)", desc: "Hạ nhẹ gối, đẩy lực từ chân lên cằm đối thủ theo trục dọc.", task: "60 đòn Uppercut (30 trái + 30 phải), không vung tay rời thân", req: "m_hook", steps: 3 },
+        { id: "m_teep", branch: "martial", name: "Đạp trước (Teep)", desc: "Đẩy hông kiểm soát khoảng cách, thu chân nhanh giữ thăng bằng.", task: "Teep 60 lần (30 trái + 30 phải), thu chân êm không ngã", req: "m_12", steps: 3 },
+        { id: "m_knee", branch: "martial", name: "Lên gối (Straight Knee)", desc: "Kéo hông tiến trước, siết bụng, không bật cao gây đau gối.", task: "Lên gối 80 cái (4×20 đổi đều 2 chân)", req: "m_teep", steps: 3 },
+        { id: "m_elbow", branch: "martial", name: "Đòn chỏ (Elbow Strikes)", desc: "Chỏ ngang, chỏ chém, chỏ hất — gọn, sát, khóa hông.", task: "60 đòn chỏ (30 trái + 30 phải) xoay hông chậm chuẩn quỹ đạo", req: "m_hook", steps: 3 },
+        { id: "m_lowkick", branch: "martial", name: "Đá vòng cầu thấp (Low Kick)", desc: "Bước chéo chân trụ, xoay hông chém cẳng chân mượt.", task: "Đá thấp 60 cái (30 mỗi bên) nhẹ nhàng trên mũi chân trụ", req: "m_check", steps: 3 },
+        { id: "m_bodykick", branch: "martial", name: "Đá tầm trung (Body Kick)", desc: "Vung tay đối xứng che cằm, xoay trọn hông qua mục tiêu.", task: "40 cú đá tầm trung (20 mỗi bên) giữ nhịp thở & thu chân gọn", req: "m_lowkick", steps: 3 },
+        { id: "m_counter", branch: "martial", name: "Phản đòn tức thì (Counter)", desc: "Vừa Check/Slip/Parry là tung đòn trả ngay trong 0.5 giây.", task: "50 chuỗi phòng thủ → phản đòn (VD: Check→Cross, Slip→Hook)", req: "m_reflex", steps: 3 },
+        { id: "m_clinch", branch: "martial", name: "Ôm khóa cổ (Clinch) & Phá thế", desc: "Giữ tư thế vững, kiểm soát bắp tay, gối ngắn an toàn.", task: "3 hiệp × 2p luyện tư thế Clinch, giữ thăng bằng & thoát góc", req: "m_knee", steps: 3 },
+        { id: "m_shadow5", branch: "martial", name: "Shadowboxing 5 hiệp × 3p", desc: "Phối hợp công–thủ–né–phản xạ nhịp nhàng suốt 5 hiệp.", task: "Hoàn thành đủ 5 hiệp đấm gió × 3 phút (nghỉ 60s giữa hiệp)", req: "m_counter", steps: 3 },
+        { id: "m_sparring", branch: "martial", name: "Đấu tập (Sparring) kiểm soát", desc: "Giữ bình tĩnh, đọc khoảng cách, ra đòn đúng thời điểm an toàn.", task: "3 hiệp sparring kỹ thuật nhẹ (hoặc 3 hiệp giả lập đối thủ)", req: "m_shadow5", steps: 3 },
+        { id: "m_coach", branch: "martial", name: "Chiến thuật & Thị phạm", desc: "Hiểu cơ chế đòn, biết sửa form và phân tích thế trận.", task: "Phân tích 1 trận Muay Thái hoặc ghi chú 3 lỗi form & cách sửa", req: "m_sparring", steps: 3 },
+        { id: "m_master", branch: "martial", name: "VÕ SƯ MUAY THÁI (Đỉnh cao)", desc: "Thân–Tâm–Kỹ hợp nhất: kỹ thuật chuẩn, bản lĩnh vững và truyền nghề.", task: "Thị phạm 1 buổi tập trọn vẹn hoặc hoàn thành 10 hiệp chiến thuật", req: "m_coach", steps: 5 },
+
+        // ================= HỌC TẬP (→ TIẾN SĨ) - 14 kỹ năng =================
+        { id: "s_pomo", branch: "study", name: "Tập trung sâu 45 phút", desc: "Ngồi học liền mạch không chạm điện thoại.", task: "1 phiên học sâu đúng 45 phút (để điện thoại ngoài tầm với)", req: null, steps: 3 },
+        { id: "s_recall", branch: "study", name: "Chủ động truy hồi (Active Recall)", desc: "Gấp sách tự nhắc lại công thức/ý chính trước khi xem đáp án.", task: "Gấp sách tự viết ra 10 công thức/ý chính rồi mới kiểm tra lại", req: "s_pomo", steps: 3 },
+        { id: "s_srs", branch: "study", name: "Lặp lại ngắt quãng (Spaced Repetition)", desc: "Ôn lại kiến thức cũ đúng chu kỳ để nhớ dài hạn không học vẹt.", task: "Ôn lại 15 lỗi sai/từ vựng từ các ngày trước không nhìn đáp án", req: "s_recall", steps: 3 },
+        { id: "s_speed", branch: "study", name: "Đọc nhanh & Lọc ý chính", desc: "Quét nhanh đoạn văn dài, bắt từ khóa và luận điểm trung tâm.", task: "Đọc 1 văn bản/bài báo (500+ chữ) và tóm gọn trong đúng 3 câu", req: "s_recall", steps: 3 },
+        { id: "s_math", branch: "study", name: "Nền tảng Toán lớp 11", desc: "Nắm chắc dạng bài cơ bản và tự giải không nhìn lời giải.", task: "Tự giải đúng 10 bài Toán cơ bản–vừa của 1 dạng không xem đáp án", req: "s_srs", steps: 3 },
+        { id: "s_mental", branch: "study", name: "Phản xạ biến đổi & Kiểm tra ngược", desc: "Hạn chế sai ngu, bấm máy tính kiểm nghiệm sau mỗi câu.", task: "Giải 10 câu trắc nghiệm có bước tự thử lại đáp án, 0 lỗi ẩu", req: "s_math", steps: 3 },
+        { id: "s_lit", branch: "study", name: "Dàn ý & Đoạn văn sắc bén", desc: "Viết rõ luận điểm, dẫn chứng thật, không chép văn mẫu.", task: "Viết 1 đoạn nghị luận 200 chữ tự lập luận kèm 1 dẫn chứng thật", req: "s_speed", steps: 3 },
+        { id: "s_eng", branch: "study", name: "Từ vựng ngữ cảnh & Đọc hiểu", desc: "Đọc hiểu nhanh ý chính tiếng Anh không dịch từng chữ.", task: "Học 25 từ vựng theo câu + đọc hiểu 1 đoạn tiếng Anh ngắn", req: "s_srs", steps: 3 },
+        { id: "s_eng_io", branch: "study", name: "Nghe – Nói tiếng Anh thực chiến", desc: "Shadowing theo audio bản xứ để phản xạ nghe nói tự nhiên.", task: "15 phút nghe & nhại lại (shadowing) 1 đoạn hội thoại/TED ngắn", req: "s_eng", steps: 3 },
+        { id: "s_exam", branch: "study", name: "Chiến thuật đề HSG / ĐGNL", desc: "Phân bổ thời gian, bỏ qua câu kẹt và quay lại xử lý.", task: "Bấm giờ làm 1 đề ngắn / 3 bài vận dụng cao và ghi lỗi vào sổ", req: "s_mental", steps: 3 },
+        { id: "s_uni", branch: "study", name: "Nền tảng Đại học & Tự học", desc: "Tự nghiên cứu giáo trình, đặt câu hỏi sâu và giải vấn đề mới.", task: "Tự đọc 1 chủ đề mới ngoài SGK và tóm tắt bằng lời của mình", req: "s_exam", steps: 3 },
+        { id: "s_research", branch: "study", name: "Đọc tài liệu khoa học tiếng Anh", desc: "Đọc hiểu paper học thuật, tóm tắt phương pháp và kết quả.", task: "Đọc 1 bài báo/tóm tắt khoa học tiếng Anh và ghi 5 ý cốt lõi", req: "s_uni", steps: 3 },
+        { id: "s_thesis", branch: "study", name: "Viết báo cáo & Phản biện khoa học", desc: "Xây dựng giả thuyết, kiểm chứng dữ liệu và bảo vệ lập luận.", task: "Viết 1 bài phân tích có dẫn nguồn rõ ràng (≥500 chữ)", req: "s_research", steps: 3 },
+        { id: "s_phd", branch: "study", name: "TIẾN SĨ (Đỉnh cao tri thức)", desc: "Độc lập nghiên cứu và đóng góp tri thức mới chuyên sâu.", task: "Hoàn thành 1 cột mốc nghiên cứu/bài viết học thuật chuyên sâu", req: "s_thesis", steps: 5 },
+
+        // ================= ĐỜI SỐNG - 9 kỹ năng =================
+        { id: "l_sleep", branch: "life", name: "Ngủ đúng giờ trước 23h00", desc: "Giữ nhịp sinh học ổn định để cơ & não hồi phục tối đa.", task: "Tắt màn hình và lên giường trước 23h00 trọn 1 đêm", req: null, steps: 3 },
+        { id: "l_clean", branch: "life", name: "Quản lý không gian sống", desc: "Tự quét nhà, gấp chăn và giữ góc học gọn gàng.", task: "Gấp chăn màn + quét dọn 1 khu vực trong nhà sạch gọn", req: "l_sleep", steps: 3 },
+        { id: "l_nutri", branch: "life", name: "Dinh dưỡng & Uống đủ nước", desc: "Ăn đủ đạm–tinh bột–rau và uống đủ 2L nước mỗi ngày.", task: "Uống đủ 2L nước + hạn chế nước ngọt/đồ ăn vặt 1 ngày", req: "l_sleep", steps: 3 },
+        { id: "l_cook", branch: "life", name: "Nấu 3 món cơ bản", desc: "Tự nấu được trứng, cơm, rau, món mặn đơn giản.", task: "Tự nấu hoàn chỉnh 1 món ăn và dọn sạch bếp sau đó", req: "l_clean", steps: 3 },
+        { id: "l_calm", branch: "life", name: "Kiềm chế cảm xúc & Bình tĩnh", desc: "Không cáu gắt bốc đồng, biết dừng 5 giây trước khi phản ứng.", task: "Giữ bình tĩnh trong 1 tình huống bực bội & thở sâu 4-7-8", req: "l_clean", steps: 3 },
+        { id: "l_comm", branch: "life", name: "Giao tiếp tử tế & Lắng nghe", desc: "Nói rõ ràng, tôn trọng và lắng nghe trọn ý người đối diện.", task: "Chủ động trò chuyện tử tế/hỏi thăm bố mẹ hoặc bạn 10 phút", req: "l_calm", steps: 3 },
+        { id: "l_money", branch: "life", name: "Quản lý chi tiêu cá nhân", desc: "Ghi lại khoản thu/chi và giữ thói quen tiết kiệm.", task: "Ghi chép toàn bộ thu/chi trong 1 ngày và đặt hạn mức", req: "l_clean", steps: 3 },
+        { id: "l_firstaid", branch: "life", name: "Sơ cứu & Chăm sóc chấn thương", desc: "Xử lý trầy xước, bong gân nhẹ, chườm lạnh đúng cách.", task: "Học và ghi nhớ 1 quy trình sơ cứu (RICE cho bong gân/đau gối)", req: "l_cook", steps: 3 },
+        { id: "l_repair", branch: "life", name: "Tự sửa chữa đồ vặt cơ bản", desc: "Biết dùng tua vít, thay pin, khâu cúc, vá đồ đơn giản.", task: "Tự sửa hoặc bảo dưỡng 1 món đồ nhỏ trong nhà/xe đạp", req: "l_cook", steps: 3 },
+
+        // ================= CÔNG NGHỆ - 9 kỹ năng =================
+        { id: "t_files", branch: "tech", name: "Quản lý file & Thư mục chuẩn", desc: "Sắp xếp tài liệu học, ảnh và code ngăn nắp, dễ tìm.", task: "Dọn dẹp & phân loại ít nhất 10 file/thư mục gọn gàng", req: null, steps: 3 },
+        { id: "t_hotkey", branch: "tech", name: "Phím tắt & Thao tác tốc độ cao", desc: "Thành thạo phím tắt Windows/trình duyệt để làm việc nhanh.", task: "Áp dụng 5 phím tắt mới trong 1 buổi học/dùng máy", req: "t_files", steps: 3 },
+        { id: "t_sec", branch: "tech", name: "An toàn mạng & Bảo mật cá nhân", desc: "Mật khẩu mạnh, 2FA, nhận diện link lừa đảo.", task: "Rà soát bảo mật 1 tài khoản quan trọng hoặc bật xác thực 2 bước", req: "t_files", steps: 3 },
+        { id: "t_python", branch: "tech", name: "Python cơ bản", desc: "Viết được biến, vòng lặp, điều kiện và hàm đơn giản.", task: "Tự gõ và chạy thành công 1 đoạn code nhỏ (15–30 dòng) bằng Python", req: "t_files", steps: 3 },
+        { id: "t_web", branch: "tech", name: "HTML / CSS / JS căn bản", desc: "Tự sửa được giao diện, nút bấm và chữ trong app web.", task: "Tự chỉnh sửa 1 màu sắc, nút bấm hoặc thêm chữ vào file HTML", req: "t_files", steps: 3 },
+        { id: "t_git", branch: "tech", name: "GitHub & Đưa web lên mạng", desc: "Biết cập nhật file và quản lý phiên bản trên GitHub Pages.", task: "Thực hiện 1 lần tải/cập nhật file lên repo GitHub thành công", req: "t_web", steps: 3 },
+        { id: "t_data", branch: "tech", name: "Excel / Bảng tính & Xử lý dữ liệu", desc: "Dùng hàm SUM/IF/VLOOKUP cơ bản và vẽ biểu đồ sạch.", task: "Tạo 1 bảng tính có ít nhất 2 công thức tự động tính toán", req: "t_hotkey", steps: 3 },
+        { id: "t_ai", branch: "tech", name: "Ứng dụng AI học & nghiên cứu", desc: "Đặt câu hỏi rõ ràng, kiểm chứng thông tin và không ỷ lại.", task: "Dùng AI giải thích 1 khái niệm khó rồi tự viết lại bằng lời mình", req: "t_sec", steps: 3 },
+        { id: "t_auto", branch: "tech", name: "Tự động hóa & Gỡ lỗi (Debug)", desc: "Tự đọc thông báo lỗi và tìm cách sửa có hệ thống.", task: "Tự đọc error và sửa thành công 1 vấn đề code/máy tính", req: "t_python", steps: 3 },
+
+        // ================= KỸ THUẬT & TƯ DUY - 9 kỹ năng =================
+        { id: "e_debug", branch: "eng", name: "Phân tích nguyên nhân gốc", desc: "Khi sai 1 việc, hỏi 'tại sao' 3 lần để tìm đúng gốc.", task: "Chọn 1 lỗi sai hôm nay và viết 3 dòng 'Tại sao' để tìm gốc", req: null, steps: 3 },
+        { id: "e_question", branch: "eng", name: "Đặt câu hỏi đúng trọng tâm", desc: "Biết hỏi cái gì để giải quyết nhanh thay vì lan man.", task: "Viết 3 câu hỏi sắc bén cho 1 bài học/vấn đề chưa hiểu rõ", req: "e_debug", steps: 3 },
+        { id: "e_mind", branch: "eng", name: "Vẽ sơ đồ tư duy (Mindmap)", desc: "Tóm gọn 1 chương học hoặc kế hoạch lên 1 trang giấy.", task: "Vẽ 1 sơ đồ tư duy tóm tắt trọn 1 bài/chương trên giấy A4", req: "e_debug", steps: 3 },
+        { id: "e_crit", branch: "eng", name: "Tư duy phản biện", desc: "Kiểm tra bằng chứng trước khi tin 1 thông tin trên mạng.", task: "Phân tích ưu/nhược & bằng chứng của 1 quan điểm/tin tức", req: "e_question", steps: 3 },
+        { id: "e_plan", branch: "eng", name: "Lập kế hoạch theo tuần", desc: "Chia việc lớn thành từng mốc nhỏ có hạn chót rõ ràng.", task: "Viết rõ 3 mục tiêu quan trọng nhất & lịch thực hiện 1 tuần", req: "e_mind", steps: 3 },
+        { id: "e_speak", branch: "eng", name: "Thuyết trình ngắn 3 phút", desc: "Trình bày lại 1 kiến thức rõ ràng, rành mạch.", task: "Tự nói thành tiếng giảng lại 1 bài học trong 3 phút (Feynman)", req: "e_mind", steps: 3 },
+        { id: "e_decide", branch: "eng", name: "Ra quyết định trong áp lực", desc: "Giữ đầu lạnh, liệt kê 2 lựa chọn và chọn phương án ít rủi ro.", task: "Ghi lại 1 quyết định khó + lý do chọn thay vì trì hoãn", req: "e_crit", steps: 3 },
+        { id: "e_iter", branch: "eng", name: "Tự học qua thử – sai", desc: "Làm bản nháp đầu tiên nhanh rồi sửa dần cho hoàn thiện.", task: "Làm 1 việc mới, ghi nhận điểm chưa ổn & sửa lại tốt hơn", req: "e_plan", steps: 3 },
+        { id: "e_sys", branch: "eng", name: "Tư duy hệ thống", desc: "Xây quy trình lặp lại giúp mọi việc nhẹ nhàng và bền vững.", task: "Cải tiến 1 thói quen/công cụ cá nhân tiết kiệm thời gian mỗi ngày", req: "e_plan", steps: 3 }
+      ];
 
       function toDateStr(d) {
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -1191,7 +1592,23 @@
         return `${WEEKDAY_VN[d.getDay()]}, ${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
       }
       function expNeeded(level) { return 100 + (level - 1) * 20; }
-      function getRank(level, T) {
+      function getVirtueRank(pts, T) {
+        let cur = T.virtueRanks[0][1];
+        let nextAt = 50;
+        let prevAt = 0;
+        for (let i = 0; i < T.virtueRanks.length; i++) {
+          const [minP, label] = T.virtueRanks[i];
+          if (pts >= minP) {
+            cur = label;
+            prevAt = minP;
+            nextAt = i + 1 < T.virtueRanks.length ? T.virtueRanks[i + 1][0] : minP + 200;
+          }
+        }
+        const pct = Math.min(100, Math.round(((pts - prevAt) / Math.max(1, nextAt - prevAt)) * 100));
+        return { label: cur, nextAt, pct };
+      }
+
+            function getRank(level, T) {
         let label = T.realms[0][1];
         for (const [minLv, name] of T.realms) {
           if (level >= minLv) label = name;
@@ -1219,7 +1636,12 @@
           history: {},
           trialsLog: [],
           customTrials: [],
-          trialProgress: {}
+          trialProgress: {},
+          virtuePoints: 0,
+          doneDeedsToday: [],
+          customDeeds: [],
+          skillProgress: {},
+          customSkills: []
         };
       }
 
@@ -1243,6 +1665,11 @@
             st.trialsLog = Array.isArray(parsed.trialsLog) ? parsed.trialsLog : [];
             st.customTrials = Array.isArray(parsed.customTrials) ? parsed.customTrials : [];
             st.trialProgress = parsed.trialProgress && typeof parsed.trialProgress === "object" ? parsed.trialProgress : {};
+            st.virtuePoints = typeof parsed.virtuePoints === "number" ? parsed.virtuePoints : 0;
+            st.doneDeedsToday = Array.isArray(parsed.doneDeedsToday) ? parsed.doneDeedsToday : [];
+            st.customDeeds = Array.isArray(parsed.customDeeds) ? parsed.customDeeds : [];
+            st.skillProgress = parsed.skillProgress && typeof parsed.skillProgress === "object" ? parsed.skillProgress : {};
+            st.customSkills = Array.isArray(parsed.customSkills) ? parsed.customSkills : [];
           }
         } catch (e) {
           st = defaultState();
@@ -1276,15 +1703,18 @@
           st.date = today;
           st.doneCore = [];
           st.bodyLevel = 0;
+          st.doneDeedsToday = [];
           saveState(st);
         }
         return st;
       }
 
       let state = loadState();
-      let activeMonth = 1;
+      let viewYear = 2027;
+      let viewMonth = 1; // 1..12
       let hideFixed = true;
       let previewBodyLv = 2;
+      let activeBranch = "martial";
       let toastTimer = null;
       let quizQueue = [];
       let quizIdx = 0;
@@ -1354,6 +1784,7 @@
         const need = expNeeded(state.level);
         const pct = Math.min(100, Math.round((state.exp / need) * 100));
         document.getElementById("hudTitle").textContent = T.title;
+        document.getElementById("hudGoal").textContent = T.goalLabel;
         document.getElementById("hudDate").textContent = formatVN(state.date);
         document.getElementById("hudLevel").textContent = `${T.lvPrefix}${state.level}`;
         document.getElementById("hudRank").textContent = getRank(state.level, T);
@@ -1369,9 +1800,10 @@
           document.getElementById("hudCampaignLbl").textContent = T.preLbl;
         } else {
           const dayNum = diffDays(START_DATE_STR, state.date) + 1;
-          document.getElementById("hudCampaign").textContent = `N${Math.min(dayNum, CAMPAIGN_DAYS)}/${CAMPAIGN_DAYS}`;
+          const yrNum = Math.floor((dayNum - 1) / 365) + 1;
+          document.getElementById("hudCampaign").textContent = `Ngày ${dayNum}`;
           document.getElementById("hudCampaignLbl").textContent =
-            dayNum <= 14 ? T.phases[0] : dayNum <= 42 ? T.phases[1] : dayNum <= 90 ? T.phases[2] : T.phases[3];
+            dayNum <= 30 ? T.phases[0] : dayNum <= 90 ? T.phases[1] : dayNum <= 180 ? T.phases[2] : `Năm ${yrNum}`;
         }
 
         // Bottom nav labels
@@ -1574,29 +2006,146 @@
           });
         });
 
+        // Separate Virtue / Công Đức bar & daily deeds (zero LV / EXP impact!)
+        const vr = getVirtueRank(state.virtuePoints, T);
+        document.getElementById("hudVirtueTitle").textContent = `${T.virtueName} · ${vr.label}`;
+        document.getElementById("hudVirtueVal").textContent = `${state.virtuePoints}/${vr.nextAt} điểm`;
+        document.getElementById("hudVirtueBar").style.width = `${vr.pct}%`;
+        document.getElementById("titleVirtueCard").textContent = T.virtueCardTitle;
+        document.getElementById("virtueTotalBadge").textContent = `${state.virtuePoints} điểm`;
+        document.getElementById("virtueNote").textContent = T.virtueNote;
+
+        const allDeeds = [...T.deeds, ...state.customDeeds];
+        const dList = document.getElementById("deedList");
+        dList.innerHTML = allDeeds.map((deed) => {
+          const done = state.doneDeedsToday.includes(deed.id);
+          return `
+            <div class="deed-item ${done ? "done" : ""}" data-did="${escapeHtml(deed.id)}">
+              <div class="deed-check">${done ? "✓" : ""}</div>
+              <div class="deed-name">${escapeHtml(deed.name)}</div>
+              <div class="deed-pts">${done ? "Đã làm" : "+" + deed.pts}</div>
+            </div>`;
+        }).join("");
+        dList.querySelectorAll(".deed-item").forEach((el) => {
+          el.addEventListener("click", () => {
+            const did = el.dataset.did;
+            const deed = allDeeds.find((x) => x.id === did);
+            if (!deed) return;
+            if (state.doneDeedsToday.includes(did)) {
+              showToast("Việc tốt này hôm nay đã ghi nhận rồi!");
+              return;
+            }
+            state.doneDeedsToday.push(did);
+            state.virtuePoints += deed.pts;
+            saveState(state);
+            showToast(`+${deed.pts} ${T.virtueName} · ${deed.name}`);
+            renderAll();
+          });
+        });
+
+        // Interactive Skill Tree
+        document.getElementById("navSkills").textContent = T.skillNavLabel;
+        document.getElementById("titleSkillTree").textContent = T.skillTreeTitle;
+        const allSkills = [...BASE_SKILLS, ...state.customSkills];
+        const masteredSet = new Set(
+          allSkills.filter((sk) => (state.skillProgress[sk.id] || 0) >= sk.steps).map((sk) => sk.id)
+        );
+        const totalMastered = masteredSet.size;
+        const totalSkills = allSkills.length;
+        document.getElementById("skillProgressBadge").textContent = `${totalMastered}/${totalSkills} ${T.skillMastered}`;
+        document.getElementById("skillTotalBar").style.width = `${Math.round((totalMastered / Math.max(1, totalSkills)) * 100)}%`;
+
+        const bTabs = document.getElementById("branchTabs");
+        bTabs.innerHTML = SKILL_BRANCHES.map((b) => {
+          const bSkills = allSkills.filter((x) => x.branch === b.id);
+          const bDone = bSkills.filter((x) => masteredSet.has(x.id)).length;
+          return `<button class="branch-pill ${activeBranch === b.id ? "active" : ""}" data-br="${b.id}">${b.label} (${bDone}/${bSkills.length})</button>`;
+        }).join("");
+        bTabs.querySelectorAll(".branch-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeBranch = btn.dataset.br;
+            renderAll();
+          });
+        });
+
+        const branchSkills = allSkills.filter((sk) => sk.branch === activeBranch);
+        const stList = document.getElementById("skillTreeList");
+        stList.innerHTML = branchSkills.map((sk) => {
+          const cur = Math.min(sk.steps, state.skillProgress[sk.id] || 0);
+          const isMastered = cur >= sk.steps;
+          const isUnlocked = !sk.req || masteredSet.has(sk.req);
+          const reqObj = sk.req ? allSkills.find((x) => x.id === sk.req) : null;
+          const cls = isMastered ? "mastered" : isUnlocked ? "unlocked" : "locked";
+          const badgeTxt = isMastered ? T.skillMastered : isUnlocked ? T.skillUnlocked : T.skillLocked;
+          const pct = Math.round((cur / sk.steps) * 100);
+          return `
+            <div class="skill-node ${cls}">
+              <div class="skill-head">
+                <div class="skill-name">${escapeHtml(sk.name)}</div>
+                <span class="skill-badge ${cls}">${badgeTxt}</span>
+              </div>
+              <div class="skill-desc">${escapeHtml(sk.desc)}</div>
+              ${!isUnlocked && reqObj ? `<div class="skill-req">Cần ${T.skillMastered}: ${escapeHtml(reqObj.name)}</div>` : `
+              ${!isMastered && sk.task ? `<div class="skill-task">Nhiệm vụ +1: ${escapeHtml(sk.task)}</div>` : ""}
+              <div class="skill-foot">
+                <div class="bar-track" style="height:7px;flex:1">
+                  <div class="bar-fill ${isMastered ? "stat-vit" : ""}" style="width:${pct}%"></div>
+                </div>
+                <span style="font-size:11px;font-weight:800;color:var(--muted);min-width:28px;text-align:right">${cur}/${sk.steps}</span>
+                ${isMastered ? `<span style="color:var(--ok);font-weight:900;font-size:13px">✓</span>` : `<button class="btn" data-skid="${escapeHtml(sk.id)}" style="padding:5px 9px;font-size:11px">${T.skillPracticeBtn}</button>`}
+              </div>`}
+            </div>`;
+        }).join("");
+
+        stList.querySelectorAll("button[data-skid]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const skid = btn.dataset.skid;
+            const sk = allSkills.find((x) => x.id === skid);
+            if (!sk) return;
+            const prev = state.skillProgress[skid] || 0;
+            if (prev >= sk.steps) return;
+            const nextVal = prev + 1;
+            state.skillProgress[skid] = nextVal;
+            if (nextVal >= sk.steps) {
+              const unlockedNext = allSkills.filter((x) => x.req === skid).map((x) => x.name);
+              if (unlockedNext.length) {
+                showToast(`${T.skillMastered.toUpperCase()}: ${sk.name}! Mở khóa: ${unlockedNext[0]}`);
+              } else {
+                showToast(`${T.skillMastered.toUpperCase()}: ${sk.name}!`);
+              }
+            } else {
+              showToast(`Tiến độ ${sk.name}: ${nextVal}/${sk.steps}`);
+            }
+            saveState(state);
+            renderAll();
+          });
+        });
+
         // Calendar
         document.getElementById("titleCalendar").textContent = T.calTitle;
         document.getElementById("titleMilestones").textContent = T.msTitle;
         document.getElementById("titleWeek").textContent = T.weekTitle;
-        [1, 2, 3].forEach((m) => {
-          document.getElementById(`tabM${m}`).className = m === activeMonth ? "btn" : "btn btn-muted";
-        });
+        document.getElementById("calMonthLabel").textContent = `Tháng ${String(viewMonth).padStart(2, "0")}/${viewYear}`;
         const calGrid = document.getElementById("calGrid");
         let calHtml = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map((h) => `<div class="cal-head">${h}</div>`).join("");
-        const first = new Date(2027, activeMonth - 1, 1);
-        const last = new Date(2027, activeMonth, 0);
+        const first = new Date(viewYear, viewMonth - 1, 1);
+        const last = new Date(viewYear, viewMonth, 0);
         const startOffset = first.getDay() === 0 ? 6 : first.getDay() - 1;
         for (let i = 0; i < startOffset; i++) calHtml += `<div class="cal-day empty"></div>`;
+        let doneInMonth = 0;
         for (let d = 1; d <= last.getDate(); d++) {
-          const ds = `2027-${String(activeMonth).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          const ds = `${viewYear}-${String(viewMonth).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
           const rec = state.history[ds];
+          if (rec && rec.full) doneInMonth += 1;
           let cls = "cal-day upcoming";
           if (ds === state.date) cls = rec && rec.full ? "cal-day today done" : "cal-day today";
           else if (rec && rec.full) cls = "cal-day done";
           else if (ds < state.date && ds >= START_DATE_STR) cls = "cal-day miss";
+          else if (ds < START_DATE_STR) cls = "cal-day";
           calHtml += `<div class="${cls}">${d}</div>`;
         }
         calGrid.innerHTML = calHtml;
+        document.getElementById("calMonthStats").textContent = `${doneInMonth}/${last.getDate()} ngày đạt`;
         document.getElementById("calLegend").innerHTML = `
           <span><span class="legend-dot" style="background:var(--ok)"></span>${T.calDone}</span>
           <span><span class="legend-dot" style="background:var(--danger)"></span>${T.calMiss}</span>
@@ -1707,6 +2256,53 @@
         showToast(state.theme === "solo" ? "Đã chuyển: Solo Leveling" : "Đã chuyển: Tu Tiên");
       });
 
+      // Custom skill modal
+      document.getElementById("btnOpenAddSkill").addEventListener("click", () => {
+        document.getElementById("inSkillBranch").value = activeBranch;
+        document.getElementById("inSkillName").value = "";
+        document.getElementById("inSkillDesc").value = "";
+        document.getElementById("inSkillTask").value = "";
+        document.getElementById("skillModal").classList.add("open");
+      });
+      document.getElementById("btnCancelSkill").addEventListener("click", () => {
+        document.getElementById("skillModal").classList.remove("open");
+      });
+      document.getElementById("btnSaveSkill").addEventListener("click", () => {
+        const branch = document.getElementById("inSkillBranch").value;
+        const name = document.getElementById("inSkillName").value.trim();
+        const desc = document.getElementById("inSkillDesc").value.trim() || "Luyện tập đúng kỹ thuật để thành thạo.";
+        const task = document.getElementById("inSkillTask").value.trim() || "Hoàn thành 1 buổi luyện tập tập trung cho kỹ năng này";
+        if (!name) { showToast("Nhập tên kỹ năng trước đã!"); return; }
+        const branchList = [...BASE_SKILLS, ...state.customSkills].filter((x) => x.branch === branch);
+        const lastId = branchList.length ? branchList[branchList.length - 1].id : null;
+        state.customSkills.push({
+          id: "sk_" + Date.now(),
+          branch,
+          name,
+          desc,
+          task,
+          req: lastId,
+          steps: 3
+        });
+        activeBranch = branch;
+        saveState(state);
+        document.getElementById("skillModal").classList.remove("open");
+        showToast(`Đã thêm nhánh: ${name}!`);
+        renderAll();
+      });
+
+      // Add custom virtue deed
+      document.getElementById("btnAddDeed").addEventListener("click", () => {
+        const inp = document.getElementById("inCustomDeed");
+        const name = inp.value.trim();
+        if (!name) { showToast("Nhập việc tốt muốn thêm trước!"); return; }
+        state.customDeeds.push({ id: "d_" + Date.now(), name, pts: 10 });
+        inp.value = "";
+        saveState(state);
+        showToast("Đã thêm việc tốt mới!");
+        renderAll();
+      });
+
       // Custom trial modal
       document.getElementById("btnOpenAddTrial").addEventListener("click", () => {
         document.getElementById("inTrialName").value = "";
@@ -1745,11 +2341,21 @@
         });
       });
 
-      [1, 2, 3].forEach((m) => {
-        document.getElementById(`tabM${m}`).addEventListener("click", () => {
-          activeMonth = m;
-          renderAll();
-        });
+      document.getElementById("btnPrevMonth").addEventListener("click", () => {
+        viewMonth -= 1;
+        if (viewMonth < 1) { viewMonth = 12; viewYear -= 1; }
+        renderAll();
+      });
+      document.getElementById("btnNextMonth").addEventListener("click", () => {
+        viewMonth += 1;
+        if (viewMonth > 12) { viewMonth = 1; viewYear += 1; }
+        renderAll();
+      });
+      document.getElementById("btnTodayMonth").addEventListener("click", () => {
+        const td = parseDateStr(state.date);
+        viewYear = td.getFullYear();
+        viewMonth = td.getMonth() + 1;
+        renderAll();
       });
 
       document.getElementById("btnAddMistake").addEventListener("click", () => {
