@@ -746,7 +746,7 @@
 
     /* Bottom Nav */
     .nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--hud-bot-bg); backdrop-filter: blur(12px); border-top: 1px solid var(--border); z-index: 40; }
-    .nav-inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 2px; }
+    .nav-inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 3px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 2px; }
 
     .nav-btn {
       background: transparent;
@@ -756,9 +756,10 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      padding: 7px 4px;
+      padding: 7px 2px;
       border-radius: 11px;
-      font-size: 10px;
+      font-size: 9.5px;
+      white-space: nowrap;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -875,18 +876,6 @@
         <div class="tip-note" id="bodyTip"></div>
       </div>
 
-      <div class="card" style="border-color: rgba(192, 132, 252, 0.42);">
-        <div class="card-title">
-          <span id="titleTrials" style="color:#d8b4fe">Bí Cảnh · Thí Luyện Đột Phá</span>
-          <span id="trialsCountBadge" style="color:var(--muted)">0 lần vượt</span>
-        </div>
-        <div id="trialsList"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px">
-          <div class="tip-note" style="margin:0;flex:1" id="trialsNote">Sự kiện tự chọn — không làm không bị phạt, hoàn thành nhận thưởng lớn!</div>
-          <button class="btn btn-muted" id="btnOpenAddTrial" style="padding:7px 10px;font-size:11px;white-space:nowrap">+ Tự tạo</button>
-        </div>
-      </div>
-
       <div class="card" style="border-color: rgba(244, 114, 182, 0.36);">
         <div class="card-title">
           <span id="titleVirtueCard" style="color:#f9a8d4">Công Đức · Đạo Đức Làm Người</span>
@@ -898,6 +887,21 @@
           <button class="btn" id="btnAddDeed" style="padding:8px 12px;font-size:12px;white-space:nowrap;border-color:rgba(244,114,182,0.55);color:#f9a8d4;background:rgba(244,114,182,0.12)">+ Thêm</button>
         </div>
         <div class="tip-note" id="virtueNote">Thanh riêng biệt — không cộng Level hay Linh Lực/EXP, không tính phạt nếu bỏ qua.</div>
+      </div>
+    </section>
+
+    <!-- VIEW TRIALS -->
+    <section class="view" id="view-trials">
+      <div class="card" style="border-color: rgba(192, 132, 252, 0.42);">
+        <div class="card-title">
+          <span id="titleTrials" style="color:#d8b4fe">Bí Cảnh · Thí Luyện Đột Phá</span>
+          <span id="trialsCountBadge" style="color:var(--muted)">0 lần vượt</span>
+        </div>
+        <div id="trialsList"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px">
+          <div class="tip-note" style="margin:0;flex:1" id="trialsNote">Sự kiện tự chọn — không làm không bị phạt, hoàn thành nhận thưởng lớn!</div>
+          <button class="btn btn-muted" id="btnOpenAddTrial" style="padding:7px 10px;font-size:11px;white-space:nowrap">+ Tự tạo</button>
+        </div>
       </div>
     </section>
 
@@ -1034,6 +1038,10 @@
       <button class="nav-btn active" data-view="quests">
         <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         <span id="navQuests">Công khóa</span>
+      </button>
+      <button class="nav-btn" data-view="trials">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span id="navTrials">Bí cảnh</span>
       </button>
       <button class="nav-btn" data-view="calendar">
         <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -1214,40 +1222,43 @@
             { id: 5, name: "Dưỡng Sinh Kỷ Luật", sub: "Không ĐT 30p sáng · 2L linh thủy · ngủ <23h", exp: 20, stats: { VIT: 1, FOC: 2 } }
           ],
           bodyLevels: [
-            { lv: 1, name: "Tụ Khí", time: "20p", exp: 20, factor: 0.6, sets: 3, squat: "3×12", plank: "3×30s", stats: { STR: 1, VIT: 1 },
+            { lv: 1, name: "Tụ Khí", time: "25p", exp: 20, factor: 0.6, sets: 3, squat: "3×12", plank: "3×30s", stats: { STR: 1, VIT: 1 },
               exercises: [
                 { n: "Xoay khớp & Giãn động", note: "Cổ tay, vai, hông, cổ chân", s: "5 phút", r: "Liên tục" },
-                { n: "Đấm gió (Shadowboxing)", note: "Jab–Cross + di chuyển bước nhỏ", s: "2 hiệp × 2p", r: "45s" },
-                { n: "Chống đẩy", note: "Giữ lưng thẳng, xuống chậm", s: "{PUSH}", r: "60s" },
-                { n: "Squat kiểm soát", note: "Không khóa khớp, nhẹ đầu gối", s: "3×12 cái", r: "45s" },
-                { n: "Plank siết bụng", note: "Chống đỡ vùng lõi & thắt lưng", s: "3×30s", r: "45s" }
+                { n: "Hít đất (Chống đẩy)", note: "Giữ lưng thẳng, xuống chậm", s: "{PUSH}", r: "60s" },
+                { n: "Hít xà đơn / Treo xà", note: "Kéo lên chậm (hoặc treo giữ 20s)", s: "3 hiệp × max", r: "90s" },
+                { n: "Squat + Nhón bắp chân", note: "Nhẹ khớp gối, khỏe cổ chân Muay", s: "3×12 / 3×20", r: "45s" },
+                { n: "Gập bụng / Plank", note: "Giáp bụng chịu đòn", s: "3×15 / 3×30s", r: "45s" },
+                { n: "Đấm gió (Shadowboxing)", note: "Jab–Cross + di chuyển bước nhỏ", s: "2 hiệp × 2p", r: "45s" }
               ]
             },
-            { lv: 2, name: "Đoán Cốt", time: "45p", exp: 35, factor: 0.7, sets: 4, squat: "4×15", plank: "3×40s", stats: { STR: 3, VIT: 2 },
+            { lv: 2, name: "Đoán Cốt", time: "50p", exp: 35, factor: 0.7, sets: 4, squat: "4×15", plank: "3×40s", stats: { STR: 3, VIT: 2 },
               exercises: [
-                { n: "Khởi động Muay Thái", note: "Xoay hông, bước trượt, nhẹ gối", s: "5 phút", r: "Liên tục" },
-                { n: "Đấm gió Combo", note: "Jab–Cross–Hook + gài Teep/Gối", s: "4 hiệp × 3p", r: "60s" },
-                { n: "Lên gối + Đạp trước (Teep)", note: "Đổi đều 2 chân, không bật cao", s: "3×20 lần", r: "45s" },
-                { n: "Chống đẩy", note: "Chuẩn form lực ngực & tay sau", s: "{PUSH}", r: "90s" },
-                { n: "Squat / Wall-sit giữ tĩnh", note: "Tùy sức gối, lưng áp thẳng", s: "3×40s", r: "45s" },
-                { n: "Plank & Siêu nhân lưng", note: "Cân bằng vai trước – lưng sau", s: "3×40s / 3×12", r: "45s" }
+                { n: "Khởi động toàn thân", note: "Xoay vai, hông, cổ tay, cổ chân", s: "5 phút", r: "Liên tục" },
+                { n: "Hít đất (Chống đẩy)", note: "Chuẩn form lực ngực & vai", s: "{PUSH}", r: "90s" },
+                { n: "Hít xà đơn (Pull-up)", note: "Tập lưng xô, cẳng tay & lực clinch", s: "3 hiệp × max", r: "90s" },
+                { n: "Dips ghế (Tay sau)", note: "Tăng lực duỗi đấm thẳng & chéo", s: "3×10–12 cái", r: "60s" },
+                { n: "Wall-sit + Nhón bắp chân", note: "An toàn gối, bền chân di chuyển", s: "3×40s / 3×25", r: "45s" },
+                { n: "Plank & Nâng chân nằm", note: "Lõi cơ chắc, cân bằng thắt lưng", s: "3×40s / 3×12", r: "45s" },
+                { n: "Đấm gió Combo Muay Thái", note: "Jab–Cross–Hook + Teep / Gối", s: "3 hiệp × 3p", r: "60s" }
               ]
             },
-            { lv: 3, name: "Phá Cảnh", time: "70p", exp: 50, factor: 0.75, sets: 4, squat: "4×20", plank: "3×50s", stats: { STR: 4, VIT: 4 },
+            { lv: 3, name: "Phá Cảnh", time: "75p", exp: 50, factor: 0.75, sets: 4, squat: "4×20", plank: "3×50s", stats: { STR: 4, VIT: 4 },
               exercises: [
                 { n: "Khởi động toàn thân", note: "Làm nóng vai, hông, cổ chân", s: "7 phút", r: "Liên tục" },
-                { n: "Shadowboxing cường độ cao", note: "Đấm–Chỏ–Gối–Đá thấp liên hoàn", s: "6 hiệp × 3p", r: "60s" },
-                { n: "Gối liên hoàn (Clinch knees)", note: "Siết bụng, nhịp thở gọn", s: "4×25 cái", r: "45s" },
-                { n: "Chống đẩy + Chống đẩy hẹp", note: "Hiệp cuối giữ xuống 2 giây", s: "{PUSH}", r: "90s" },
-                { n: "Wall-sit tĩnh + Gập bụng chậm", note: "Không áp lực xấu lên gối", s: "3×50s / 3×15", r: "45s" },
-                { n: "Giãn cơ sâu Muay Thái", note: "Hông, đùi sau, bắp chân, vai", s: "10 phút", r: "Chậm" }
+                { n: "Hít đất + Hít đất hẹp", note: "Hiệp cuối giữ thấp 2 giây", s: "{PUSH}", r: "90s" },
+                { n: "Hít xà đơn (Pull-up)", note: "Kéo cằm qua xà, hạ chậm 2s", s: "4 hiệp × max", r: "2 phút" },
+                { n: "Dips ghế + Siêu nhân lưng", note: "Khỏe tay sau & cơ dựng sống", s: "3×15 / 3×15", r: "60s" },
+                { n: "Wall-sit + Nhón bắp chân", note: "Êm gối, tăng sức chịu đựng chân", s: "3×50s / 3×30", r: "45s" },
+                { n: "Plank + Gập bụng chậm", note: "Đúc cơ bụng rắn chắc", s: "3×60s / 3×20", r: "45s" },
+                { n: "Shadowboxing + Gối liên hoàn", note: "Đấm–Chỏ–Gối–Teep + giãn cơ 8p", s: "5 hiệp × 3p", r: "60s" }
               ]
             },
             { lv: 4, name: "Điều Tức", time: "Max 2/tuần", exp: 15, factor: 0, sets: 0, squat: "Nghỉ", plank: "Giãn cơ 15p", stats: { VIT: 2 },
               exercises: [
+                { n: "Treo xà thả lỏng (Dead hang)", note: "Giãn cột sống & vai sau ngày nặng", s: "2×25s", r: "60s" },
                 { n: "Đấm gió thả lỏng (kỹ thuật)", note: "Chậm rãi chỉnh thủ & tư thế", s: "2 hiệp × 2p", r: "Thoải mái" },
-                { n: "Giãn cơ vai – ngực – hông", note: "Thả lỏng sau ngày tập nặng", s: "10 phút", r: "Thở sâu" },
-                { n: "Lăn cơ / Xoa bóp chân", note: "Phục hồi khớp gối & bắp chân", s: "5 phút", r: "Nhẹ nhàng" }
+                { n: "Giãn cơ vai – ngực – hông", note: "Thở sâu, phục hồi khớp gối & chân", s: "12 phút", r: "Chậm" }
               ]
             }
           ],
@@ -1318,6 +1329,7 @@
           skillUnlocked: "Đang tu",
           skillMastered: "Viên mãn",
           skillPracticeBtn: "Luyện +1",
+          trialsNavLabel: "Bí cảnh",
           skillNavLabel: "Công pháp",
           nav: ["Công khóa", "Lịch", "Phản tỉnh", "Căn cốt"]
         },
@@ -1375,40 +1387,43 @@
             { id: 5, name: "Kỷ luật sinh tồn", sub: "Không ĐT 30p đầu sáng · 2L nước · ngủ <23h", exp: 20, stats: { VIT: 1, FOC: 2 } }
           ],
           bodyLevels: [
-            { lv: 1, name: "Cấp 1 · Giữ chuỗi", time: "20p", exp: 20, factor: 0.6, sets: 3, squat: "3×12", plank: "3×30s", stats: { STR: 1, VIT: 1 },
+            { lv: 1, name: "Cấp 1 · Giữ chuỗi", time: "25p", exp: 20, factor: 0.6, sets: 3, squat: "3×12", plank: "3×30s", stats: { STR: 1, VIT: 1 },
               exercises: [
                 { n: "Xoay khớp & Giãn động", note: "Cổ tay, vai, hông, cổ chân", s: "5 phút", r: "Liên tục" },
-                { n: "Shadowboxing Muay Thái", note: "Jab–Cross + di chuyển nhẹ", s: "2 hiệp × 2p", r: "45s" },
-                { n: "Chống đẩy", note: "Giữ lưng thẳng, xuống chậm", s: "{PUSH}", r: "60s" },
-                { n: "Squat kiểm soát", note: "Không khóa khớp, êm đầu gối", s: "3×12 cái", r: "45s" },
-                { n: "Plank siết lõi", note: "Bảo vệ thắt lưng", s: "3×30s", r: "45s" }
+                { n: "Hít đất (Push-up)", note: "Giữ lưng thẳng, xuống chậm", s: "{PUSH}", r: "60s" },
+                { n: "Hít xà đơn / Treo xà", note: "Kéo lên chậm (hoặc treo giữ 20s)", s: "3 hiệp × max", r: "90s" },
+                { n: "Squat + Nhón bắp chân", note: "Nhẹ khớp gối, khỏe cổ chân", s: "3×12 / 3×20", r: "45s" },
+                { n: "Gập bụng / Plank", note: "Khóa chặt lõi bụng", s: "3×15 / 3×30s", r: "45s" },
+                { n: "Shadowboxing Muay Thái", note: "Jab–Cross + di chuyển nhẹ", s: "2 hiệp × 2p", r: "45s" }
               ]
             },
-            { lv: 2, name: "Cấp 2 · Tiêu chuẩn", time: "45p", exp: 35, factor: 0.7, sets: 4, squat: "4×15", plank: "3×40s", stats: { STR: 3, VIT: 2 },
+            { lv: 2, name: "Cấp 2 · Tiêu chuẩn", time: "50p", exp: 35, factor: 0.7, sets: 4, squat: "4×15", plank: "3×40s", stats: { STR: 3, VIT: 2 },
               exercises: [
-                { n: "Khởi động Muay Thái", note: "Xoay hông, bước trượt, nhẹ gối", s: "5 phút", r: "Liên tục" },
-                { n: "Combo Shadowboxing", note: "Jab–Cross–Hook + Teep/Gối", s: "4 hiệp × 3p", r: "60s" },
-                { n: "Lên gối + Teep (Đạp trước)", note: "Đổi đều 2 chân, không bật cao", s: "3×20 lần", r: "45s" },
-                { n: "Chống đẩy", note: "Chuẩn form ngực & tay sau", s: "{PUSH}", r: "90s" },
-                { n: "Wall-sit tĩnh", note: "Lưng áp thẳng, giữ an toàn gối", s: "3×40s", r: "45s" },
-                { n: "Plank & Siêu nhân lưng", note: "Cân bằng vai – lưng sau", s: "3×40s / 3×12", r: "45s" }
+                { n: "Khởi động toàn thân", note: "Xoay vai, hông, cổ tay, cổ chân", s: "5 phút", r: "Liên tục" },
+                { n: "Hít đất (Push-up)", note: "Chuẩn form lực ngực & vai", s: "{PUSH}", r: "90s" },
+                { n: "Hít xà đơn (Pull-up)", note: "Tập lưng xô, cẳng tay & clinch", s: "3 hiệp × max", r: "90s" },
+                { n: "Dips ghế (Tay sau)", note: "Tăng lực duỗi đấm thẳng & chéo", s: "3×10–12 cái", r: "60s" },
+                { n: "Wall-sit + Nhón bắp chân", note: "An toàn gối, bền chân di chuyển", s: "3×40s / 3×25", r: "45s" },
+                { n: "Plank & Nâng chân nằm", note: "Lõi cơ chắc, bảo vệ thắt lưng", s: "3×40s / 3×12", r: "45s" },
+                { n: "Combo Shadowboxing Muay", note: "Jab–Cross–Hook + Teep / Gối", s: "3 hiệp × 3p", r: "60s" }
               ]
             },
-            { lv: 3, name: "Cấp 3 · Quá tải", time: "70p", exp: 50, factor: 0.75, sets: 4, squat: "4×20", plank: "3×50s", stats: { STR: 4, VIT: 4 },
+            { lv: 3, name: "Cấp 3 · Quá tải", time: "75p", exp: 50, factor: 0.75, sets: 4, squat: "4×20", plank: "3×50s", stats: { STR: 4, VIT: 4 },
               exercises: [
                 { n: "Khởi động toàn thân", note: "Làm nóng vai, hông, cổ chân", s: "7 phút", r: "Liên tục" },
-                { n: "Shadowboxing cường độ cao", note: "Đấm–Chỏ–Gối–Đá thấp liên hoàn", s: "6 hiệp × 3p", r: "60s" },
-                { n: "Gối liên hoàn (Clinch knees)", note: "Siết bụng, thở mạnh gọn", s: "4×25 cái", r: "45s" },
-                { n: "Chống đẩy + Chống đẩy hẹp", note: "Hiệp cuối xuống chậm 2 giây", s: "{PUSH}", r: "90s" },
-                { n: "Wall-sit + Gập bụng chậm", note: "Không áp lực xấu lên gối", s: "3×50s / 3×15", r: "45s" },
-                { n: "Giãn cơ sâu Muay Thái", note: "Hông, đùi sau, bắp chân, vai", s: "10 phút", r: "Chậm" }
+                { n: "Hít đất + Hít đất hẹp", note: "Hiệp cuối giữ thấp 2 giây", s: "{PUSH}", r: "90s" },
+                { n: "Hít xà đơn (Pull-up)", note: "Kéo cằm qua xà, hạ chậm 2s", s: "4 hiệp × max", r: "2 phút" },
+                { n: "Dips ghế + Siêu nhân lưng", note: "Khỏe tay sau & cơ dựng sống", s: "3×15 / 3×15", r: "60s" },
+                { n: "Wall-sit + Nhón bắp chân", note: "Êm gối, tăng sức bền chân", s: "3×50s / 3×30", r: "45s" },
+                { n: "Plank + Gập bụng chậm", note: "Đúc cơ bụng rắn chắc", s: "3×60s / 3×20", r: "45s" },
+                { n: "Shadowboxing + Gối liên hoàn", note: "Đấm–Chỏ–Gối–Teep + giãn cơ 8p", s: "5 hiệp × 3p", r: "60s" }
               ]
             },
             { lv: 4, name: "Nghỉ phục hồi", time: "Max 2/tuần", exp: 15, factor: 0, sets: 0, squat: "Nghỉ", plank: "Giãn cơ 15p", stats: { VIT: 2 },
               exercises: [
+                { n: "Treo xà thả lỏng (Dead hang)", note: "Giãn cột sống & vai sau ngày nặng", s: "2×25s", r: "60s" },
                 { n: "Đấm gió thả lỏng (kỹ thuật)", note: "Chậm rãi chỉnh thủ & tư thế", s: "2 hiệp × 2p", r: "Thoải mái" },
-                { n: "Giãn cơ vai – ngực – hông", note: "Thả lỏng sau ngày tập nặng", s: "10 phút", r: "Thở sâu" },
-                { n: "Xoa bóp / lăn cơ chân", note: "Phục hồi khớp gối & bắp chân", s: "5 phút", r: "Nhẹ nhàng" }
+                { n: "Giãn cơ vai – ngực – hông", note: "Thở sâu, phục hồi khớp gối & chân", s: "12 phút", r: "Chậm" }
               ]
             }
           ],
@@ -1479,6 +1494,7 @@
           skillUnlocked: "Đang học",
           skillMastered: "Mastered",
           skillPracticeBtn: "Tập +1",
+          trialsNavLabel: "Đột phá",
           skillNavLabel: "Kỹ năng",
           nav: ["Nhiệm vụ", "Lịch", "Tử huyệt", "Chỉ số"]
         }
@@ -1808,6 +1824,7 @@
 
         // Bottom nav labels
         document.getElementById("navQuests").textContent = T.nav[0];
+        document.getElementById("navTrials").textContent = T.trialsNavLabel;
         document.getElementById("navCal").textContent = T.nav[1];
         document.getElementById("navMistakes").textContent = T.nav[2];
         document.getElementById("navStats").textContent = T.nav[3];
@@ -1917,7 +1934,7 @@
         document.getElementById("bodyDetailWrap").innerHTML = `
           <div class="ex-table-wrap">
             <table class="ex-table">
-              <thead><tr><th>Bài tập Muay Thái (${curB.name})</th><th>Hiệp × Lần</th><th>Nghỉ</th></tr></thead>
+              <thead><tr><th>Thể lực cơ bản & Muay Thái (${curB.name})</th><th>Hiệp × Lần</th><th>Nghỉ</th></tr></thead>
               <tbody>${rowsHtml}</tbody>
             </table>
           </div>
