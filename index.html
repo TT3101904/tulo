@@ -1009,7 +1009,7 @@
             <input class="input" id="inPlank" type="number" min="5" />
           </div>
         </div>
-        <label class="field-lbl" for="inRun" id="lblRun">Shadowboxing Muay Thái tối đa (hiệp × 3p)</label>
+        <label class="field-lbl" for="inRun" id="lblRun">Bao cát / Shadowboxing tối đa (hiệp × 3p)</label>
         <input class="input" id="inRun" type="number" min="1" step="1" />
         <div style="margin-top:10px">
           <button class="btn btn-green btn-block" id="btnSaveRecords">Lưu kỷ lục & tự nâng bài tập</button>
@@ -1229,7 +1229,8 @@
                 { n: "Hít xà đơn / Treo xà", note: "Kéo lên chậm (hoặc treo giữ 20s)", s: "3 hiệp × max", r: "90s" },
                 { n: "Squat + Nhón bắp chân", note: "Nhẹ khớp gối, khỏe cổ chân Muay", s: "3×12 / 3×20", r: "45s" },
                 { n: "Gập bụng / Plank", note: "Giáp bụng chịu đòn", s: "3×15 / 3×30s", r: "45s" },
-                { n: "Đấm gió (Shadowboxing)", note: "Jab–Cross + di chuyển bước nhỏ", s: "2 hiệp × 2p", r: "45s" }
+                { n: "Đấm gió (Shadowboxing)", note: "Jab–Cross + di chuyển mở khớp", s: "1 hiệp × 2p", r: "45s" },
+                { n: "Đánh bao cát nhẹ", note: "Quấn băng tay, giữ form lực 50–60%", s: "2 hiệp × 2p", r: "60s" }
               ]
             },
             { lv: 2, name: "Đoán Cốt", time: "50p", exp: 35, factor: 0.7, sets: 4, squat: "4×15", plank: "3×40s", stats: { STR: 3, VIT: 2 },
@@ -1240,7 +1241,8 @@
                 { n: "Dips ghế (Tay sau)", note: "Tăng lực duỗi đấm thẳng & chéo", s: "3×10–12 cái", r: "60s" },
                 { n: "Wall-sit + Nhón bắp chân", note: "An toàn gối, bền chân di chuyển", s: "3×40s / 3×25", r: "45s" },
                 { n: "Plank & Nâng chân nằm", note: "Lõi cơ chắc, cân bằng thắt lưng", s: "3×40s / 3×12", r: "45s" },
-                { n: "Đấm gió Combo Muay Thái", note: "Jab–Cross–Hook + Teep / Gối", s: "3 hiệp × 3p", r: "60s" }
+                { n: "Đấm gió khởi nhịp", note: "Di chuyển, né đầu & thủ cao", s: "1 hiệp × 3p", r: "45s" },
+                { n: "Bao cát Combo Muay Thái", note: "Jab–Cross–Hook + Teep / Low kick (băng tay)", s: "3 hiệp × 3p", r: "60s" }
               ]
             },
             { lv: 3, name: "Phá Cảnh", time: "75p", exp: 50, factor: 0.75, sets: 4, squat: "4×20", plank: "3×50s", stats: { STR: 4, VIT: 4 },
@@ -1251,7 +1253,8 @@
                 { n: "Dips ghế + Siêu nhân lưng", note: "Khỏe tay sau & cơ dựng sống", s: "3×15 / 3×15", r: "60s" },
                 { n: "Wall-sit + Nhón bắp chân", note: "Êm gối, tăng sức chịu đựng chân", s: "3×50s / 3×30", r: "45s" },
                 { n: "Plank + Gập bụng chậm", note: "Đúc cơ bụng rắn chắc", s: "3×60s / 3×20", r: "45s" },
-                { n: "Shadowboxing + Gối liên hoàn", note: "Đấm–Chỏ–Gối–Teep + giãn cơ 8p", s: "5 hiệp × 3p", r: "60s" }
+                { n: "Shadowboxing chiến thuật", note: "Giữ form, né & phản đòn tốc độ", s: "2 hiệp × 3p", r: "60s" },
+                { n: "Bao cát cường độ cao", note: "Đấm–Chỏ–Gối–Low/Body kick + giãn cơ 8p", s: "4 hiệp × 3p", r: "60s" }
               ]
             },
             { lv: 4, name: "Điều Tức", time: "Max 2/tuần", exp: 15, factor: 0, sets: 0, squat: "Nghỉ", plank: "Giãn cơ 15p", stats: { VIT: 2 },
@@ -1277,7 +1280,7 @@
             ["FOC", "Tâm Tĩnh · Định lực", "stat-foc"]
           ],
           recordsTitle: "Ghi nhận kỷ lục Luyện Thể",
-          runLabel: "Hiệp Shadowboxing Muay Thái (hiệp × 3p)",
+          runLabel: "Hiệp Bao cát / Shadowboxing Muay Thái (hiệp × 3p)",
           historyTitle: "Tu Luyện Ký 7 Ngày Gần Nhất",
           dataTitle: "Quản lý Ngọc Giản (Dữ liệu)",
           resetBtn: "Tán công (Reset)",
@@ -1394,7 +1397,8 @@
                 { n: "Hít xà đơn / Treo xà", note: "Kéo lên chậm (hoặc treo giữ 20s)", s: "3 hiệp × max", r: "90s" },
                 { n: "Squat + Nhón bắp chân", note: "Nhẹ khớp gối, khỏe cổ chân", s: "3×12 / 3×20", r: "45s" },
                 { n: "Gập bụng / Plank", note: "Khóa chặt lõi bụng", s: "3×15 / 3×30s", r: "45s" },
-                { n: "Shadowboxing Muay Thái", note: "Jab–Cross + di chuyển nhẹ", s: "2 hiệp × 2p", r: "45s" }
+                { n: "Shadowboxing Muay Thái", note: "Jab–Cross + di chuyển mở khớp", s: "1 hiệp × 2p", r: "45s" },
+                { n: "Đánh bao cát nhẹ", note: "Quấn băng tay, giữ form lực 50–60%", s: "2 hiệp × 2p", r: "60s" }
               ]
             },
             { lv: 2, name: "Cấp 2 · Tiêu chuẩn", time: "50p", exp: 35, factor: 0.7, sets: 4, squat: "4×15", plank: "3×40s", stats: { STR: 3, VIT: 2 },
@@ -1405,7 +1409,8 @@
                 { n: "Dips ghế (Tay sau)", note: "Tăng lực duỗi đấm thẳng & chéo", s: "3×10–12 cái", r: "60s" },
                 { n: "Wall-sit + Nhón bắp chân", note: "An toàn gối, bền chân di chuyển", s: "3×40s / 3×25", r: "45s" },
                 { n: "Plank & Nâng chân nằm", note: "Lõi cơ chắc, bảo vệ thắt lưng", s: "3×40s / 3×12", r: "45s" },
-                { n: "Combo Shadowboxing Muay", note: "Jab–Cross–Hook + Teep / Gối", s: "3 hiệp × 3p", r: "60s" }
+                { n: "Shadowboxing khởi nhịp", note: "Di chuyển, né đầu & thủ cao", s: "1 hiệp × 3p", r: "45s" },
+                { n: "Bao cát Combo Muay Thái", note: "Jab–Cross–Hook + Teep / Low kick (băng tay)", s: "3 hiệp × 3p", r: "60s" }
               ]
             },
             { lv: 3, name: "Cấp 3 · Quá tải", time: "75p", exp: 50, factor: 0.75, sets: 4, squat: "4×20", plank: "3×50s", stats: { STR: 4, VIT: 4 },
@@ -1416,7 +1421,8 @@
                 { n: "Dips ghế + Siêu nhân lưng", note: "Khỏe tay sau & cơ dựng sống", s: "3×15 / 3×15", r: "60s" },
                 { n: "Wall-sit + Nhón bắp chân", note: "Êm gối, tăng sức bền chân", s: "3×50s / 3×30", r: "45s" },
                 { n: "Plank + Gập bụng chậm", note: "Đúc cơ bụng rắn chắc", s: "3×60s / 3×20", r: "45s" },
-                { n: "Shadowboxing + Gối liên hoàn", note: "Đấm–Chỏ–Gối–Teep + giãn cơ 8p", s: "5 hiệp × 3p", r: "60s" }
+                { n: "Shadowboxing chiến thuật", note: "Giữ form, né & phản đòn tốc độ", s: "2 hiệp × 3p", r: "60s" },
+                { n: "Bao cát cường độ cao", note: "Đấm–Chỏ–Gối–Low/Body kick + giãn cơ 8p", s: "4 hiệp × 3p", r: "60s" }
               ]
             },
             { lv: 4, name: "Nghỉ phục hồi", time: "Max 2/tuần", exp: 15, factor: 0, sets: 0, squat: "Nghỉ", plank: "Giãn cơ 15p", stats: { VIT: 2 },
@@ -1442,7 +1448,7 @@
             ["FOC", "FOC · Tập trung", "stat-foc"]
           ],
           recordsTitle: "Cập nhật kỷ lục thể lực",
-          runLabel: "Hiệp Shadowboxing Muay Thái (hiệp × 3p)",
+          runLabel: "Hiệp Bao cát / Shadowboxing Muay Thái (hiệp × 3p)",
           historyTitle: "Báo cáo 7 ngày gần nhất",
           dataTitle: "Quản lý dữ liệu",
           resetBtn: "Reset dữ liệu",
@@ -1519,19 +1525,19 @@
         { id: "m_block", branch: "martial", name: "Chắn đòn & Thủ kín (Guard/Shell)", desc: "Khép khuỷu bảo vệ sườn, găng/cẳng tay ôm gọn thái dương.", task: "Tập tư thế chắn cao/thấp + chuyển nhanh 3 hiệp × 2 phút", req: "m_12", steps: 3 },
         { id: "m_check", branch: "martial", name: "Chặn đá (Leg Check)", desc: "Nâng gối đúng góc đón cẳng chân, không mất thăng bằng.", task: "Thực hiện 60 lần Check chân (30 trái + 30 phải), giữ trụ vững", req: "m_block", steps: 3 },
         { id: "m_parry", branch: "martial", name: "Gạt đòn thẳng (Parry)", desc: "Gạt nhẹ lòng bàn tay chệch đường đấm đối thủ, mở góc phản.", task: "60 lần gạt tay trái/phải + phản ngay 1 đòn Jab", req: "m_block", steps: 3 },
-        { id: "m_slip", branch: "martial", name: "Né đòn (Slip / Duck / Pull-back)", desc: "Lách đầu khỏi trục thẳng, không nhắm mắt, không cúi thấp quá.", task: "80 lần né (Slip trái/phải, Duck, Pull-back) trước gương/đối tác", req: "m_parry", steps: 3 },
-        { id: "m_reflex", branch: "martial", name: "Phản xạ & Tốc độ nhìn đòn", desc: "Giữ mắt mở, đọc vai–hông đối thủ, phản ứng không do dự.", task: "3 hiệp × 2p tập phản xạ (tự hô/người hô đòn bất ngờ hoặc bóng phản xạ)", req: "m_slip", steps: 3 },
+        { id: "m_slip", branch: "martial", name: "Né đòn (Slip / Duck / Pull-back)", desc: "Lách đầu khỏi trục thẳng, không nhắm mắt, không cúi thấp quá.", task: "80 lần né (Slip trái/phải, Duck, Pull-back) trước gương hoặc theo nhịp bao cát lắc", req: "m_parry", steps: 3 },
+        { id: "m_reflex", branch: "martial", name: "Phản xạ & Tốc độ nhìn đòn", desc: "Giữ mắt mở, đọc vai–hông đối thủ, phản ứng không do dự.", task: "3 hiệp × 2p tập phản xạ (hẹn giờ kêu bất ngờ → đấm trả bao cát hoặc bóng phản xạ)", req: "m_slip", steps: 3 },
         { id: "m_hook", branch: "martial", name: "Móc ngang (Hook)", desc: "Khuỷu tay ngang vai, xoay thân trước tung đòn ngắn chắc.", task: "80 đòn Hook mỗi tay hoặc 4×20 combo Jab–Cross–Hook chuẩn form", req: "m_12", steps: 3 },
         { id: "m_uppercut", branch: "martial", name: "Móc lên (Uppercut)", desc: "Hạ nhẹ gối, đẩy lực từ chân lên cằm đối thủ theo trục dọc.", task: "60 đòn Uppercut (30 trái + 30 phải), không vung tay rời thân", req: "m_hook", steps: 3 },
         { id: "m_teep", branch: "martial", name: "Đạp trước (Teep)", desc: "Đẩy hông kiểm soát khoảng cách, thu chân nhanh giữ thăng bằng.", task: "Teep 60 lần (30 trái + 30 phải), thu chân êm không ngã", req: "m_12", steps: 3 },
         { id: "m_knee", branch: "martial", name: "Lên gối (Straight Knee)", desc: "Kéo hông tiến trước, siết bụng, không bật cao gây đau gối.", task: "Lên gối 80 cái (4×20 đổi đều 2 chân)", req: "m_teep", steps: 3 },
         { id: "m_elbow", branch: "martial", name: "Đòn chỏ (Elbow Strikes)", desc: "Chỏ ngang, chỏ chém, chỏ hất — gọn, sát, khóa hông.", task: "60 đòn chỏ (30 trái + 30 phải) xoay hông chậm chuẩn quỹ đạo", req: "m_hook", steps: 3 },
-        { id: "m_lowkick", branch: "martial", name: "Đá vòng cầu thấp (Low Kick)", desc: "Bước chéo chân trụ, xoay hông chém cẳng chân mượt.", task: "Đá thấp 60 cái (30 mỗi bên) nhẹ nhàng trên mũi chân trụ", req: "m_check", steps: 3 },
-        { id: "m_bodykick", branch: "martial", name: "Đá tầm trung (Body Kick)", desc: "Vung tay đối xứng che cằm, xoay trọn hông qua mục tiêu.", task: "40 cú đá tầm trung (20 mỗi bên) giữ nhịp thở & thu chân gọn", req: "m_lowkick", steps: 3 },
-        { id: "m_counter", branch: "martial", name: "Phản đòn tức thì (Counter)", desc: "Vừa Check/Slip/Parry là tung đòn trả ngay trong 0.5 giây.", task: "50 chuỗi phòng thủ → phản đòn (VD: Check→Cross, Slip→Hook)", req: "m_reflex", steps: 3 },
-        { id: "m_clinch", branch: "martial", name: "Ôm khóa cổ (Clinch) & Phá thế", desc: "Giữ tư thế vững, kiểm soát bắp tay, gối ngắn an toàn.", task: "3 hiệp × 2p luyện tư thế Clinch, giữ thăng bằng & thoát góc", req: "m_knee", steps: 3 },
+        { id: "m_lowkick", branch: "martial", name: "Đá vòng cầu thấp (Low Kick)", desc: "Bước chéo chân trụ, xoay hông chém cẳng chân mượt.", task: "Đá thấp 60 cái (30 mỗi bên) vào bao cát, xoay mũi chân trụ", req: "m_check", steps: 3 },
+        { id: "m_bodykick", branch: "martial", name: "Đá tầm trung (Body Kick)", desc: "Vung tay đối xứng che cằm, xoay trọn hông qua mục tiêu.", task: "40 cú đá tầm trung (20 mỗi bên) vào bao cát, giữ nhịp thở & thu chân gọn", req: "m_lowkick", steps: 3 },
+        { id: "m_counter", branch: "martial", name: "Phản đòn tức thì (Counter)", desc: "Vừa Check/Slip/Parry là tung đòn trả ngay trong 0.5 giây.", task: "50 chuỗi phòng thủ → phản đòn trên bao cát (VD: Check→Cross, Slip→Hook)", req: "m_reflex", steps: 3 },
+        { id: "m_clinch", branch: "martial", name: "Ôm khóa cổ (Clinch) & Phá thế", desc: "Giữ tư thế vững, kiểm soát bắp tay, gối ngắn an toàn.", task: "3 hiệp × 2p luyện tư thế ôm khóa cổ trên bao cát, siết giữ & lên gối ngắn an toàn", req: "m_knee", steps: 3 },
         { id: "m_shadow5", branch: "martial", name: "Shadowboxing 5 hiệp × 3p", desc: "Phối hợp công–thủ–né–phản xạ nhịp nhàng suốt 5 hiệp.", task: "Hoàn thành đủ 5 hiệp đấm gió × 3 phút (nghỉ 60s giữa hiệp)", req: "m_counter", steps: 3 },
-        { id: "m_sparring", branch: "martial", name: "Đấu tập (Sparring) kiểm soát", desc: "Giữ bình tĩnh, đọc khoảng cách, ra đòn đúng thời điểm an toàn.", task: "3 hiệp sparring kỹ thuật nhẹ (hoặc 3 hiệp giả lập đối thủ)", req: "m_shadow5", steps: 3 },
+        { id: "m_sparring", branch: "martial", name: "Đấu tập (Sparring) kiểm soát", desc: "Giữ bình tĩnh, đọc khoảng cách, ra đòn đúng thời điểm an toàn.", task: "3 hiệp × 3p giả lập đối thủ trên bao cát (di chuyển, né khi bao lắc lại & phản đòn)", req: "m_shadow5", steps: 3 },
         { id: "m_coach", branch: "martial", name: "Chiến thuật & Thị phạm", desc: "Hiểu cơ chế đòn, biết sửa form và phân tích thế trận.", task: "Phân tích 1 trận Muay Thái hoặc ghi chú 3 lỗi form & cách sửa", req: "m_sparring", steps: 3 },
         { id: "m_master", branch: "martial", name: "VÕ SƯ MUAY THÁI (Đỉnh cao)", desc: "Thân–Tâm–Kỹ hợp nhất: kỹ thuật chuẩn, bản lĩnh vững và truyền nghề.", task: "Thị phạm 1 buổi tập trọn vẹn hoặc hoàn thành 10 hiệp chiến thuật", req: "m_coach", steps: 5 },
 
